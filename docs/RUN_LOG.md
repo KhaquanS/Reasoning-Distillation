@@ -5,8 +5,8 @@ All timings on the **local RTX 4090 (24 GB)** unless stated. The RTX 5000 Ada
 referenced in `september-evaluation-analysis.pdf` is a paid cloud GPU and is
 **not** in use; do not use its timings for planning.
 
-Environment: `/home/cs/Desktop/KD/KnowledgeDistillation/venv` (Python 3.12.3,
-torch 2.9.1+cu128, transformers 5.8.0, datasets 4.4.1, math-verify 0.9.0).
+Environment: Python 3.12.3,
+torch 2.9.1+cu128, transformers 5.8.0, datasets 4.4.1, math-verify 0.9.0 (`requirements-lock.txt`).
 Note `requirements.txt` pins newer versions than are installed — do **not**
 `pip install -r` it; the installed set is what produced every result here.
 
@@ -816,7 +816,7 @@ Results (paired per question, 4 samples, bootstrap over questions;
 Same 12 AM-DeepSeek training-range traces (~12,000 tokens, <=1,024 each), each
 teacher in bf16 on GPU, input rescaled to norm 64 (as the alignment loss
 does), targets = ReLU(enc(x)) x decoder-norm, restricted to the ReasonScore
-set the RD run used. Script: scratchpad `sae_compare.py`.
+set the RD run used.
 
 | | Llama `l19_sae_l1_0.0009` | Qwen L16, hidden_states[16] (what RD read) | Qwen L16, hidden_states[17] (trained site) |
 |---|---|---|---|
@@ -857,7 +857,7 @@ the recipe, not tested by retraining.
 
 Llama-3.2-1B students of DeepSeek-R1-Distill-Llama-8B, epoch 2 of LKD and RD
 (read-only from `KD_TRAIN_Deepseek_Dataset/checkpoints/`; the old-convention
-RD is excluded on request). Everything else lives in this directory:
+RD is not used). Everything else lives in this directory:
 `scripts/eval_llama_passk.py`, harness code copied unchanged into
 `llama_eval/batched_evals/` (native prompt `{q}\n<think>`, stop at
 `</answer>`, commitment-gated extraction, numeric_or_exact_match), output
@@ -1802,7 +1802,7 @@ Verdict: October RD = Logit KD + an "all 512 heads off" regulariser on student h
 RD. The Llama-style feature analysis has no target on Qwen; any result would be null by construction.
 
 Note 2026-11-11: the 4 alpha-sweep checkpoints (checkpoints/qwen_reasondistill_sweep_a0{00,05,10,50}, 88 GB,
-not on HF) were deleted at the user's request to free disk. Results remain in eval_outputs/sweep_alpha_8k/
+not on HF) were deleted to free disk. Results remain in eval_outputs/sweep_alpha_8k/
 and section 6b; the configs can retrain them.
 
 ## 8ae. Side experiment: Qwen SAE retrained with norm-64 input (2026-11-11), docs/rd_newsae.md (was side_experiments/qwen_sae_l16_norm64/)
@@ -1847,9 +1847,9 @@ scripts/. Full old -> new list: docs/repo_history/restructure_2026-11-22_moves.j
 
 ### 8ak. Paper-repo cleanup (2026-11-22)
 Scope = what the paper reports: new-SAE RD vs LKD (all benchmarks), the SAE fix, the Qwen causal test, reasoning style,
-the Llama arm, teacher MI, teacher accuracy; October RD as text. Archived to ../archive_paper_cleanup_2026-11-22/ (moved,
-nothing deleted): the first RD run's outputs and analyses (RUN_LOG 2-8i), the alpha sweep (6, 6b), prompt / zero-shot
-notes, old helpers, examples/, final-run-evals/, smoke runs. Scripts renamed to one scheme (train_ / eval_ / sae_ / mi_ /
+the Llama arm, teacher MI, teacher accuracy; October RD as text. Not kept in the repo: the first RD run's outputs and
+analyses (RUN_LOG 2-8i), the alpha sweep (6, 6b), prompt / zero-shot notes, old helpers, examples/, final-run-evals/,
+smoke runs. Scripts renamed to one scheme (train_ / eval_ / sae_ / mi_ /
 analyze_ / run_), configs split into configs/train, eval, mech_interp; this log now uses the current names of files that
 still exist (old -> new: docs/REPO_MAP.md). Two analyses that had only been run from edited temporary copies
 (hard_math/B and ProcessBench for RD_mod) now take arguments; two inline analyses were saved as scripts

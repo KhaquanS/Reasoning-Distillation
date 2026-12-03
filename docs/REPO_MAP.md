@@ -1,10 +1,9 @@
-# Repo map: old names -> current names, and what was archived
+# Repo map: old names -> current names
 
 The repo was reorganised twice on 2026-11-22: the new-SAE side experiment (`side_experiments/qwen_sae_l16_norm64/`)
-was folded into the repo layout, then scripts and configs were renamed to one scheme and everything not reported in
-the paper was archived next to the repo (`../archive_paper_cleanup_2026-11-22/`, same relative paths; nothing was
-deleted). `docs/RUN_LOG.md` is the chronological lab log: it uses current names where a file still exists and keeps
-the old names of archived files. Machine-readable lists: `docs/repo_history/*.json`.
+was folded into the repo layout, then scripts and configs were renamed to one scheme; files not reported in the
+paper are not in this repo. `docs/RUN_LOG.md` is the chronological lab log: it uses current names where a file is in
+the repo and old names otherwise. Machine-readable list: `docs/repo_history/*.json`.
 
 ## Naming scheme
 
@@ -24,10 +23,10 @@ Configs: `configs/train/` (training), `configs/eval/` (evaluation; `qwen_*` = ba
 
 | Old | Current |
 |---|---|
-| `100samples_rd.md` | archived (`docs/notes/100samples_rd.md`) |
-| `100samples_rd_nontruncated.md` | archived (`docs/notes/100samples_rd_nontruncated.md`) |
-| `base_zero_shot_summary.md` | archived (`docs/notes/base_zero_shot_summary.md`) |
-| `base_zero_shot_traces.md` | archived (`docs/notes/base_zero_shot_traces.md`) |
+| `100samples_rd.md` | not in this repo |
+| `100samples_rd_nontruncated.md` | not in this repo |
+| `base_zero_shot_summary.md` | not in this repo |
+| `base_zero_shot_traces.md` | not in this repo |
 | `configs/hard_A.yaml` | `configs/eval/qwen_hard_A.yaml` |
 | `configs/hard_B.yaml` | `configs/eval/qwen_hard_B.yaml` |
 | `configs/hard_C.yaml` | `configs/eval/qwen_hard_C.yaml` |
@@ -73,11 +72,11 @@ Configs: `configs/train/` (training), `configs/eval/` (evaluation; `qwen_*` = ba
 | `configs/test_math500_32k_rd_october.yaml` | `configs/eval/rd_october_math500_32k.yaml` |
 | `configs/test_math_rd_october.yaml` | `configs/eval/rd_october_math_basic.yaml` |
 | `docs/notes/restructure_2026-11-22_moves.json` | `docs/repo_history/restructure_2026-11-22_moves.json` |
-| `prompt_experiment_results.md` | archived (`docs/notes/prompt_experiment_results.md`) |
-| `prompt_statistics_nontruncated.md` | archived (`docs/notes/prompt_statistics_nontruncated.md`) |
-| `prompt_statistics_summary.md` | archived (`docs/notes/prompt_statistics_summary.md`) |
-| `run_base_model_raw_behavior.py` | archived (`scripts/run_base_model_raw_behavior.py`) |
-| `run_prefill_experiments.py` | archived (`scripts/run_prefill_experiments.py`) |
+| `prompt_experiment_results.md` | not in this repo |
+| `prompt_statistics_nontruncated.md` | not in this repo |
+| `prompt_statistics_summary.md` | not in this repo |
+| `run_base_model_raw_behavior.py` | not in this repo |
+| `run_prefill_experiments.py` | not in this repo |
 | `scripts/analyze_llama_reasoning.py` | `scripts/analyze_llama_processbench.py` |
 | `scripts/analyze_mi_students_llama.py` | `scripts/analyze_mi_llama_students.py` |
 | `scripts/answer_entropy.py` | `scripts/eval_answer_entropy.py` |
@@ -128,20 +127,20 @@ Configs: `configs/train/` (training), `configs/eval/` (evaluation; `qwen_*` = ba
 | `side_experiments/qwen_sae_l16_norm64/student_probe.py` | `scripts/mi_qwen_student_probe.py` |
 | `side_experiments/qwen_sae_l16_norm64/teacher_mi.py` | `scripts/mi_qwen_teacher_newsae.py` |
 | `side_experiments/qwen_sae_l16_norm64/train.py` | `scripts/train_sae_norm64.py` |
-| `summarize_nontruncated.py` | archived (`scripts/summarize_nontruncated.py`) |
-| `test_base.py` | archived (`scripts/test_base.py`) |
+| `summarize_nontruncated.py` | not in this repo |
+| `test_base.py` | not in this repo |
 
 ## Side-experiment results and weights moved into the repo layout (first pass)
 
 | Old | Current |
 |---|---|
-| `Logit KD vs ReasonDistill temp.pdf` | archived (`docs/notes/Logit KD vs ReasonDistill temp.pdf`) |
-| `base_model_raw_behavior.log` | archived (`logs/base_model_raw_behavior.log`) |
+| `Logit KD vs ReasonDistill temp.pdf` | not in this repo |
+| `base_model_raw_behavior.log` | not in this repo |
 | `logitkd_eval.log` | `logs/logitkd_eval.log` |
 | `math500_32k.log` | `logs/math500_32k.log` |
-| `pass@k.pdf` | archived (`docs/notes/pass@k.pdf`) |
-| `prompt_experiment_results_distilled_only.jsonl` | archived (`docs/notes/prompt_experiment_results_distilled_only.jsonl`) |
-| `september-evaluation-analysis.pdf` | archived (`docs/notes/september-evaluation-analysis.pdf`) |
+| `pass@k.pdf` | not in this repo |
+| `prompt_experiment_results_distilled_only.jsonl` | not in this repo |
+| `september-evaluation-analysis.pdf` | not in this repo |
 | `side_experiments/qwen_sae_l16_norm64/repo_nov5/logs/rd_newsae_smoke` | `logs/rd_newsae_smoke` |
 | `side_experiments/qwen_sae_l16_norm64/runs/checkpoint_evals_manual.txt` | `eval_outputs/rd_newsae/sae/checkpoint_evals_manual.txt` |
 | `side_experiments/qwen_sae_l16_norm64/runs/eval.txt` | `eval_outputs/rd_newsae/sae/eval.txt` |
@@ -200,99 +199,10 @@ Configs: `configs/train/` (training), `configs/eval/` (evaluation; `qwen_*` = ba
 | `side_experiments/qwen_sae_l16_norm64/runs/student_probe/targets.pt` | `checkpoints/rd_newsae_probe/targets.pt` |
 | `side_experiments/qwen_sae_l16_norm64/runs/teacher_checks.log` | `logs/rd_newsae/teacher_checks.log` |
 | `side_experiments/qwen_sae_l16_norm64/runs/teacher_mi` | `eval_outputs/rd_newsae/teacher_mi` |
-| `sweep_alpha_8k.log` | archived (`logs/sweep_alpha_8k.log`) |
+| `sweep_alpha_8k.log` | not in this repo |
 | `sweep_pass_k.log` | `logs/sweep_pass_k.log` |
 | `test_math_full.log` | `logs/test_math_full.log` |
-| `train_a000.log` | archived (`logs/train_a000.log`) |
-| `train_a005.log` | archived (`logs/train_a005.log`) |
-| `train_a010.log` | archived (`logs/train_a010.log`) |
-| `train_a050.log` | archived (`logs/train_a050.log`) |
-
-## Archived (moved to `../archive_paper_cleanup_2026-11-22/`, not in the paper)
-
-### September RD: the first RD run (`reasondistill_final`, RUN_LOG 2-8i) and its analyses. The October RD and new-SAE RD analyses do not read these files.
-
-- `configs/qwen_reasondistill.yaml`
-- `configs/qwen_reasondistill_new.yaml`
-- `configs/qwen_reasondistill_resume.yaml`
-- `eval_outputs/answer_entropy`
-- `eval_outputs/answer_entropy_v1_lastbox`
-- `eval_outputs/bonds`
-- `eval_outputs/budget_forcing/rd__B1024.json`
-- `eval_outputs/budget_forcing/rd__B2048.json`
-- `eval_outputs/budget_forcing/rd__B4096.json`
-- `eval_outputs/budget_forcing/rd__B512.json`
-- `eval_outputs/budget_forcing/summary.txt`
-- `eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-reasondistill-final-continue-epoch_1-think__aime25.json`
-- `eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-reasondistill-final-continue-epoch_1-think__arc-c.json`
-- `eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-reasondistill-final-continue-epoch_1-think__gsm8k.json`
-- `eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-reasondistill-final-continue-epoch_1-think__hellaswag.json`
-- `eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-reasondistill-final-continue-epoch_1-think__math500.json`
-- `eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-reasondistill-final-continue-epoch_1-think__mmlu.json`
-- `eval_outputs/teacher_forced`
-- `eval_outputs/test_math/20260925T181224Z-112470/qwen-reasondistill-final-continue-epoch_1-think__aime25.json`
-- `eval_outputs/test_math/20260925T181224Z-112470/qwen-reasondistill-final-continue-epoch_1-think__math500.json`
-- `eval_outputs/test_math/math500_32k/qwen-reasondistill-final-continue-epoch_1-think__math500.json`
-
-### Prompt / prefill experiments, base zero-shot traces, draft PDFs.
-
-- `docs/notes/100samples_rd.md`
-- `docs/notes/100samples_rd_nontruncated.md`
-- `docs/notes/Logit KD vs ReasonDistill temp.pdf`
-- `docs/notes/base_zero_shot_summary.md`
-- `docs/notes/base_zero_shot_traces.md`
-- `docs/notes/pass@k.pdf`
-- `docs/notes/prompt_experiment_results.md`
-- `docs/notes/prompt_experiment_results_distilled_only.jsonl`
-- `docs/notes/prompt_statistics_nontruncated.md`
-- `docs/notes/prompt_statistics_summary.md`
-- `docs/notes/september-evaluation-analysis.pdf`
-- `logs/base_model_raw_behavior.log`
-- `scripts/run_base_model_raw_behavior.py`
-- `scripts/run_prefill_experiments.py`
-- `scripts/summarize_nontruncated.py`
-- `scripts/test_base.py`
-
-### Old artifact exporters, superseded queue scripts, examples, smoke runs.
-
-- `eval_outputs/llama_smoke/budget_forcing`
-- `eval_outputs/qwen_sae_check`
-- `eval_outputs/smoke_8q`
-- `examples`
-- `final-run-evals`
-- `scripts/analyze_like_september.py`
-- `scripts/export_cot_artifact_data.py`
-- `scripts/export_eval_artifact_data.py`
-- `scripts/export_teacher_artifact_data.py`
-- `scripts/recompute_self_entropy.py`
-- `scripts/run_bonds_then_bf.sh`
-- `scripts/run_rd_october_basic.sh`
-- `scripts/run_rd_october_queue.sh`
-- `scripts/run_tf_then_teacher32k.sh`
-- `september-eval-scripts/qwen_kd_comparison-think.yaml`
-- `september-eval-scripts/run_kd_comparison.sh`
-
-### Alpha sweep (RUN_LOG 6, 6b), not in the paper.
-
-- `configs/qwen_reasondistill_sweep_a000.yaml`
-- `configs/qwen_reasondistill_sweep_a005.yaml`
-- `configs/qwen_reasondistill_sweep_a010.yaml`
-- `configs/qwen_reasondistill_sweep_a050.yaml`
-- `configs/sweep_alpha_eval.yaml`
-- `eval_outputs/sweep_alpha_8k`
-- `logs/qwen_reasondistill_sweep_a000`
-- `logs/qwen_reasondistill_sweep_a005`
-- `logs/qwen_reasondistill_sweep_a010`
-- `logs/qwen_reasondistill_sweep_a050`
-- `logs/sweep_alpha_8k.log`
-- `logs/train_a000.log`
-- `logs/train_a005.log`
-- `logs/train_a010.log`
-- `logs/train_a050.log`
-
-### September launcher smoke run (2 questions).
-
-- `eval_outputs/september/20260922T172432Z-1086805`
-
-Also in the archive: `pre_cleanup_code/` = scripts/, configs/, docs/, tests/, custom_eval/ exactly as they were
-before the renames (for reading old versions of a script).
+| `train_a000.log` | not in this repo |
+| `train_a005.log` | not in this repo |
+| `train_a010.log` | not in this repo |
+| `train_a050.log` | not in this repo |

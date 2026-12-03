@@ -100,7 +100,7 @@ Control = LKD-continue (same start, same 12k rows, alpha_align 0). Check-1 ridge
 2. Behaviour: MATH-500 at >= 16k cap (4k is a finish-rate metric), strict and lenient, paired per question vs
    LKD-continue; loops / reflection reported. A behavioural claim needs p < 0.05 AND the same sign on a second seed.
 3. Function (secondary): Qwen ports of Llama Exp 3/4.
-### Phase-2 results (Vast A6000, 2026-11-13; checkpoints now in checkpoints/rd_newsae_{low,moderate,high}, backup OneDrive RD_newSAE_checkpoints)
+### Phase-2 results (Vast A6000, 2026-11-13; checkpoints in checkpoints/rd_newsae_{low,moderate,high}, not in git)
 Check-1 ridge R^2 at hs[13] (eval_outputs/rd_newsae/vast_probe_analysis.txt), RD - LKD-continue, bootstrap 95% CI:
   low  0.429  rd +0.0069 [+0.0067,+0.0070]  rand +0.0003  -> fails (below 0.434)
   mod  0.441  rd +0.0190 [+0.0187,+0.0192]  rand +0.0007  -> passes

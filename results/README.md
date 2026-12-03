@@ -4,13 +4,13 @@ Where every reported number lives, what produced it, and how to regenerate it.
 
 - **Tables as reported:** `paper_tables.md` (readable) and `paper_tables.json` (the same, machine-readable).
 - **Summary files:** the `analysis*.txt` / `summary*.txt` files under `eval_outputs/`. They are tracked in git; the raw
-  outputs they read (per-question JSON, about 6 GB) are not, and stay on the lab machine / shared drive.
+  outputs they read (per-question JSON, about 6 GB) are not.
 - **Regenerate every summary** from the raw outputs (CPU, ~6 min): `PY=/path/to/python bash scripts/run_all_analyses.sh`.
   It writes 46 files. On 2026-11-22 the 36 that already existed came out byte-identical to the stored ones (library
   warning lines aside); the two teacher-accuracy summaries are new. The 8 student-MI summaries of section 6a (added
   2026-11-28) came out identical on 2026-11-28. Files it does not write are listed at the end.
 - **Context:** `docs/RUN_LOG.md` (chronological lab log, section numbers below), `docs/rd_newsae.md` (new SAE and
-  new-SAE RD, with the pre-registrations), `docs/REPO_MAP.md` (old -> new names; what was archived).
+  new-SAE RD, with the pre-registrations), `docs/REPO_MAP.md` (old -> new names).
 
 Models. Teacher Qwen3.5-4B; students Qwen3.5-2B. **LKD** = logit KD (40k rows, then 12,032 more = "LKD-continue").
 **RD** = LKD + SAE-feature alignment. **New-SAE RD** (the RD of the paper) = warm-started from LKD epoch 1, 12,032
@@ -111,4 +111,4 @@ October RD's training ran outside this repo (RUN_LOG 8l); its scheme is `configs
 `eval_outputs/rd_newsae/sae/{eval,gate,checkpoint_evals_manual}.txt`, `eval_outputs/rd_newsae/head_check.txt`,
 `eval_outputs/rd_newsae/pretrain_head.out`, `eval_outputs/mi_students/llama/exp*/analysis.txt`,
 `eval_outputs/rd_newsae/eval_mod/september/analysis_think.txt` (an earlier, think-only cut of `analysis.txt`).
-`docs/results/all_eval_summaries.csv` is an older (September-October) score table that also lists archived runs.
+`docs/results/all_eval_summaries.csv` is an older (September-October) score table that also lists runs not reported in the paper.

@@ -34,10 +34,10 @@ Set `PYTHON=/path/to/python` to select an interpreter. Each launcher invocation 
 
 For full benchmark splits, set `max_samples: null` in both YAML files. The default 1,000-example limit and sampling parameters match the earlier runs. All benchmarks receive 4,096 new tokens in both modes; ARC-C and HellaSwag previously used 1,024. Inspect thinking outputs for truncation before interpreting scores. `seed: 42` is retained. The runner now seeds each model/benchmark generation; historical September runs predate this change. Hardware, package versions, and batch layouts can still affect reproducibility.
 
-## Logit KD versus ReasonDistill, reasoning only (archived)
+## Logit KD versus ReasonDistill, reasoning only (not kept)
 
 A two-checkpoint variant of this launcher (`run_kd_comparison.sh`, `qwen_kd_comparison-think.yaml`) never produced a
-kept result; it is in the archive (docs/REPO_MAP.md).
+kept result and is not in this repo.
 
 ## SAE and ReasonScore
 

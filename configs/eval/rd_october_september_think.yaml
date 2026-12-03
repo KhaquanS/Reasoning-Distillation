@@ -1,5 +1,5 @@
 # October ReasonDistill on the September benchmark set (think). Settings copied from
-# september-eval-scripts/qwen_kd_comparison-think.yaml (archived) (1,000 questions, 4,096
+# september-eval-scripts/qwen_kd_comparison-think.yaml (not in this repo) (1,000 questions, 4,096
 # tokens, batch 32, 1 sample, no answer-stopper - it did not exist then), so
 # base / LKD outputs in eval_outputs/september/20260922T180514Z-1112953/think/
 # are directly comparable (seed reset per model and benchmark).

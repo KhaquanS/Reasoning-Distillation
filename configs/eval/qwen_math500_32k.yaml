@@ -1,6 +1,6 @@
 # MATH-500 only, 32768-token budget. Everything else is copied verbatim from
 # Note: the third model (qwen_reasondistill_final_continue = the first RD run, 'September RD') is not reported
-# in the paper; its outputs are archived (docs/REPO_MAP.md). Base and LKD outputs from this config are used.
+# in the paper; its outputs are not in this repo. Base and LKD outputs from this config are used.
 # qwen_math_basic.yaml so the ONLY variable changed against the 2026-09-25 run
 # (eval_outputs/test_math/20260925T181224Z-112470, math500 @ 4096) is the
 # token budget. batch_size stays 8 for the same reason.

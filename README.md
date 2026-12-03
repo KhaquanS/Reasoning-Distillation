@@ -15,7 +15,7 @@ RD was retrained with it ("new-SAE RD"). That run is the RD of the paper; the ea
 | `results/README.md` | each paper section -> summary files -> the configs, scripts and raw outputs behind them |
 | `docs/rd_newsae.md` | the SAE fix and new-SAE RD, including the pre-registered tests |
 | `docs/RUN_LOG.md` | chronological lab log of every run and decision (section numbers are cited throughout) |
-| `docs/REPO_MAP.md` | naming scheme, old -> new file names, what was archived |
+| `docs/REPO_MAP.md` | naming scheme, old -> new file names |
 
 ## Layout
 ```
@@ -38,14 +38,14 @@ checkpoints/ logs/ cache/   local only (gitignored)
 - Long-context runs (harder benchmarks, ProcessBench, SAE training, MI): a second environment with
   flash-linear-attention 0.5.2 + fla-core 0.5.2 + einops 0.8.2 on top of the main one (RUN_LOG 8q); launchers use
   `PYF` (default `venv_fla/bin/python`).
-- Machine-specific locations are settings with this lab machine's paths as defaults: `LLAMA_KD_DIR` (Llama students),
+- Machine-specific locations are settings (with local defaults): `LLAMA_KD_DIR` (Llama students),
   `KD_BASE_DIR` (Llama teacher SAE + ReasonScore), `RD_TRAIN_REPO` (see below), and the usual `HF_HOME` / `HF_HUB_CACHE`.
 
 ## Models and checkpoints
 - Hub, `Khaquan/qwen-khaquanS-distillations`: LKD (`qwen-logitKD-final/qwen_logit_kd_continue/epoch_1`), October RD
   (`qwen-reasondistill-october/qwen_reasondistill_final_continue/epoch_1`), the original SAE
   (`qwen-3.5-4B-L16_16x-SAE`).
-- Local (`checkpoints/`, not in git; a copy of the RD checkpoints is on the lab OneDrive, `RD_newSAE_checkpoints`):
+- Local (`checkpoints/`, not in git):
   new SAE `qwen_sae_norm64/full_l1_003/final/`, RD's copy of it `rd_newsae_sae/`, new-SAE RD students
   `rd_newsae_{low,moderate,high}/final_step_94/`, their start point `rd_newsae_student_init/`, probe tensors `rd_newsae_probe/`.
 - New-SAE RD was trained with the RD code at commit `a25867d` (branch `awesomeReasonDistill`), not this branch's trainer.
@@ -60,10 +60,8 @@ bash scripts/run_sae_norm64_full.sh       # retrained SAE + health checks (GPU)
 bash scripts/run_rd_newsae_suite.sh       # full evaluation suite for new-SAE RD moderate (GPU)
 python -m custom_eval.run_eval --config configs/eval/<config>.yaml   # any single evaluation
 ```
-The raw outputs that the analyses read (`eval_outputs/**/*.json`, about 6 GB) are not in git; they are on the lab
-machine. Without them, the tracked summaries are the record.
+The raw outputs that the analyses read (`eval_outputs/**/*.json`, about 6 GB) are not in git. Without them, the
+tracked summaries are the record.
 
 ## Not in this repo
-Experiments that are not in the paper (the first RD run's results, the alpha sweep, prompt experiments, old helper
-scripts, smoke runs) were moved to `../archive_paper_cleanup_2026-11-22/` on the lab machine; nothing was deleted.
-Error-recovery experiments were removed from the study earlier. Lists: `docs/REPO_MAP.md`.
+The repo contains what the paper reports. Old file names are mapped to current ones in `docs/REPO_MAP.md`.

@@ -79,8 +79,8 @@ controls flat), and P_R rises with alpha (CI above 0).
 ## alpha = 0 ablation (2026-11-24)
 Two new runs in the RD pipeline on one Vast RTX A6000 (same image, packages, code a25867d, student init + pre-trained
 head, rows 40,000-52,031, seed 42 as the Nov 13 runs): rd_zero = alpha_align 0.0 (ablation), rd_low_rr = alpha 0.05
-repeated (replication). Configs configs/train/rd_newsae_{zero,lowrerun}_vast.yaml; checkpoints on OneDrive
-RD_newSAE_checkpoints/rd_newsae_{zero,lowrerun}. At alpha 0 the trainer computes 0 x alignment loss, so the term adds
+repeated (replication). Configs configs/train/rd_newsae_{zero,lowrerun}_vast.yaml; checkpoints
+checkpoints/rd_newsae_{zero,lowrerun} (not in git). At alpha 0 the trainer computes 0 x alignment loss, so the term adds
 nothing to the update; the logged (unweighted) alignment loss stayed at 0.069-0.073 (alpha 0.05 run: 0.069 -> 0.055).
 P_R and weight statistics were computed on the instance (scripts/mi_qwen_alpha0.py; files in
 eval_outputs/mi_qwen_students/alpha0/, analysis_vast.txt); the five shared models score as locally (max per-question
