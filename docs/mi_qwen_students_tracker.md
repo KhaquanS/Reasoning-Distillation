@@ -8,7 +8,7 @@ Results and verdicts are in docs/mi_qwen_students.md.
 | # | Experiment | Script (phases) | Launcher | Outputs | Log | Status |
 |---|---|---|---|---|---|---|
 | 1 | Shared dictionaries: crosscoder + pooled SAE at hs[13], reflection latents | `mi_qwen_crosscoder.py` (train, eval, label, transfer) | `run_mi_qwen_students.sh`, `logs/mi_qwen_students/queue_rest.sh` | `eval_outputs/mi_qwen_students/crosscoder/`; weights `checkpoints/mi_qwen_crosscoder/` (3.2 GB) | `logs/mi_qwen_students/crosscoder.log` | done |
-| 3 | P_R by model | `mi_qwen_patching.py` (gap, analyze) | `run_mi_qwen_students.sh` | `eval_outputs/mi_qwen_students/patching/` | `logs/mi_qwen_students/patching.log` | done |
+| 3 | P_R by model; activation patching RD_mod -> LKD-continue, every layer | `mi_qwen_patching.py` (gap, patch, analyze) | `run_mi_qwen_students.sh` | `eval_outputs/mi_qwen_students/patching/` | `logs/mi_qwen_students/patching.log` | done |
 | 4 | Weight updates vs LKD epoch 1 | `mi_qwen_diffs.py` (weights, analyze) | `run_mi_qwen_students.sh` | `eval_outputs/mi_qwen_students/diffs/` | `logs/mi_qwen_students/diffs.log` | done |
 | 5 | Teacher-feature transfer | `mi_qwen_crosscoder.py transfer` | as Exp 1 | `eval_outputs/mi_qwen_students/crosscoder/transfer.json` | as Exp 1 | done |
 

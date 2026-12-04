@@ -28,10 +28,12 @@ LKD and from RD_mod, 426 questions), every model run on both trace sets. Reflect
 ## Pre-registered expectations (written before any result except Exp 4 weights)
 **Exp 4 - weight diffs** (`mi_qwen_diffs.py weights`). Descriptive.
 
-**Exp 3 - P_R by model** (`mi_qwen_patching.py gap`).
+**Exp 3 - P_R by model and activation patching** (`mi_qwen_patching.py`).
 - Prerequisite: P_R(rd_mod) - P_R(lkd) > 0, CI above 0. If not, the teacher-forced metric does not see the behaviour
   and Exp 3 is reported as such.
 - Attribution: rd_high - rd_low > 0 (CI above 0) = the RD term raises P_R; otherwise the gap belongs to the run.
+- Patching (descriptive): the layer at which patching RD's full residual stream into LKD first recovers half the gap,
+  and the boundary-only profile. Expectation: recovery rises through layers 9-13.
 
 **Exp 1 - shared dictionaries** (`mi_qwen_crosscoder.py`; crosscoder + pooled SAE, hs[13], 32,768 latents, BatchTopK k=64).
 - Few or no model-exclusive latents (relative decoder norm < 0.1 or > 0.9) between lkd and rd_mod; more skew for
@@ -50,6 +52,12 @@ density-matched random set.
 rd_high 0.1082. rd_mod - lkd +0.0112 [+0.0105, +0.0119]: the teacher-forced metric sees the behaviour (prerequisite met).
 Dose rd_high - rd_low +0.0002 [+0.0001, +0.0003] p=0.003: CI above 0, so by the pre-registered attribution rule the
 RD term raises P_R.
+
+**Exp 3 - activation patching** (100 test questions x 2 trace sets; LKD 0.0919, RD_mod 0.1027, gap +0.0108). LKD-continue
+run with RD_mod's layer-L output at every position; P_R gained by LKD (share of the gap): layers 0-11 below +0.001
+(< 0.08), layer 12 +0.0015 (0.14), 13 +0.0028 (0.26), 14 +0.0044 (0.41), 15 +0.0058 (0.54), 16 +0.0069 (0.64),
+21 +0.0090 (0.84), 23 +0.0119 (1.10). The gain builds up across layers 12-23, fastest in 12-16; half the gap is
+reached at layer 15 (expected by layer 13: not met). No single layer carries it.
 
 **Exp 1 - shared dictionaries** (held-out 1.54M tokens per model; FVE crosscoder 0.755-0.765, pooled SAE 0.754-0.762,
 L0 ~68, dead 30 / 0 of 32,768). No model-exclusive latents in any pair: all 32,768 crosscoder latents have relative
@@ -71,6 +79,6 @@ lkd 0.591, rd_low 0.592, rd_mod 0.594, rd_high 0.598; rd_mod - lkd +0.0035 [+0.0
 to the RD features, increasing with alpha.
 
 **Verdict.** (1) RD students have a higher propensity to start a reflection step than LKD-continue (P_R +0.011), made
-of existing reflection features reweighted (no new features). (2) The RD term has an alpha-dependent footprint at the
+of existing reflection features reweighted (no new features) and built up across layers 12-23. (2) The RD term has an alpha-dependent footprint at the
 aligned layer hs[13]: reflection latents become more selective and teacher RD features are tracked better (random
 controls flat), and P_R rises with alpha (CI above 0).

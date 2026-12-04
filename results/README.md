@@ -68,7 +68,7 @@ RD_mod against LKD-continue, and the alpha dose rd_high vs rd_low (same RD run s
 Run log and file list: `docs/mi_qwen_students_tracker.md`.
 | What | Summary file | Produced by |
 |---|---|---|
-| P_R (reflection-onset probability at step boundaries) by model | `eval_outputs/mi_qwen_students/patching/analysis.txt` | `scripts/mi_qwen_patching.py gap` (GPU) then `analyze` |
+| P_R (reflection-onset probability at step boundaries) by model; P_R gained by LKD-continue when RD_mod's layer output is patched in | `eval_outputs/mi_qwen_students/patching/analysis.txt` | `scripts/mi_qwen_patching.py gap/patch` (GPU) then `analyze` |
 | Weight updates vs LKD epoch 1 | `eval_outputs/mi_qwen_students/diffs/analysis.txt` | `scripts/mi_qwen_diffs.py weights` then `analyze` |
 | Crosscoder + pooled SAE at hs[13], reflection latents; teacher-feature transfer | `eval_outputs/mi_qwen_students/crosscoder/analysis.txt` | `scripts/mi_qwen_crosscoder.py train/eval/label/transfer` (GPU) then `analyze` |
 
