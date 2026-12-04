@@ -1,16 +1,16 @@
 """Pre-train RD's feature head on the frozen phase-1 LKD student, before phase 2 (RunPod).
 
 Why: phase 2 is ~94 optimizer steps (12,032 samples / accumulation 128) and starts the head from a
-random init. A base/LKD student's hs[13] already linearly carries most of the target (check 1: ridge R^2
-0.42 of a 0.47 ceiling), so a fresh head spends those steps fitting itself; little gradient reaches
+random init. A base/LKD student's hs[13] already linearly carries most of the target (ridge R^2
+0.42 of a 0.47 ceiling, scripts/mi_qwen_student_probe.py), so a fresh head spends those steps fitting itself; little gradient reaches
 the student. Starting from a fitted head, the remaining error has to be closed by the student.
 
 Exact loss of the Nov 5 code (commit a25867d, losses/alignment_loss.py, ReasoningAlignmentLoss), exact
 sites (teacher hidden_states[16 + 1], student hidden_states[12 + 1]), teacher 8-bit, presence 0.30,
-rank 0.15, top-196 of the new SAE's ReasonScore. Only the head trains (Adam 1e-3, 1 pass).
+rank 0.15, top-196 of the SAE's ReasonScore. Only the head trains (Adam 1e-3, 1 pass).
 Rows 30,000-39,999 (phase-1 range, seen by the LKD student; phase-2 rows 40,000-52,031 untouched),
 2048 tokens. Held-out: 40 rows from 39,000+. Reports held-out loss for fresh vs fitted head, and the
-same loss with all-zero targets (if they match, the targets carry no signal: the October failure).
+same loss with all-zero targets (if they match, the targets carry no signal).
 Writes checkpoints/rd_newsae_student_init/aligner.pt (loaded by a25867d's scripts/train.py from student_checkpoint).
 
 Run: python scripts/train_rd_newsae_head.py
@@ -24,7 +24,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-# RD new-SAE training used the awesomeReasonDistill code at commit a25867d (docs/rd_newsae.md), not this branch's.
+# RD training used the awesomeReasonDistill code at commit a25867d (docs/RUN_LOG.md), not this branch's.
 # Check it out next to this repo first:  git worktree add ../rd_train_a25867d a25867d   (or set RD_TRAIN_REPO)
 REPO = Path(os.environ.get("RD_TRAIN_REPO", ROOT.parent / "rd_train_a25867d"))
 if not (REPO / "losses/alignment_loss.py").exists():

@@ -2,7 +2,7 @@
 
 Linear CKA (centred, feature-space form ||X'Y||_F^2 / (||X'X||_F ||Y'Y||_F)) between every student
 layer (hidden_states 1..16) and every teacher layer (hidden_states 1..32), for base / LKD / RD, on
-the 400 held-out test texts of RUN_LOG 8aa (first 512 tokens, BOS dropped), 64 random positions per
+the 400 held-out test texts of mi_llama_students.py (first 512 tokens, BOS dropped), 64 random positions per
 text (25,600 tokens; the same positions for every model). Teacher bf16.
 Bootstrap over texts (300 resamples) for RD - LKD at every student layer against teacher h[20] (the
 SAE's layer) and against that student layer's best-matching teacher layer.

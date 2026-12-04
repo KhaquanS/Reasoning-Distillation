@@ -1,4 +1,4 @@
-"""Teacher-forced KL for the Llama arm (the RUN_LOG 8f measurement, Llama students).
+"""Teacher-forced KL for the Llama arm (Llama students).
 
 Teacher DeepSeek-R1-Distill-Llama-8B in 8-bit (as in training), students LKD / RD epoch 2,
 plus base Llama-3.2-1B as reference. All read with the student tokenizer, as in training.

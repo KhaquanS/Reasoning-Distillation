@@ -1,7 +1,6 @@
 """Stop generation once a final answer is complete, outside any thinking block.
 
-Extracted from scripts/eval_gsm8k_generation_length.py so the eval
-harness and the generation-length script share one definition of "finished".
+Used by the eval harness to define when a sample is finished.
 """
 
 import re

@@ -1,6 +1,6 @@
-# New-SAE RD warm-start (moderate, alpha_align per configs/train/rd_newsae_moderate.yaml), MATH-500 at 32,768 tokens.
-# Identical to configs/eval/qwen_math500_32k.yaml except the model list; LKD-continue output in
-# eval_outputs/test_math/math500_32k/ is reused (same seed and settings), as for October RD.
+# RD alpha 0.15 (configs/train/rd_newsae_moderate.yaml), MATH-500 at 32,768 tokens. Same settings as
+# configs/eval/qwen_math500_32k.yaml except the model list; the LKD-continue output in
+# eval_outputs/test_math/math500_32k/ is reused (same seed and settings).
 #
 # Run from repo root: python -m custom_eval.run_eval --config configs/eval/rd_mod_math500_32k.yaml
 models:

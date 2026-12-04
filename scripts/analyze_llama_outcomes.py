@@ -1,4 +1,4 @@
-"""Llama pass@8 outputs (RUN_LOG 8k) re-read with the Qwen outcome split (8d) and by MATH level.
+"""Llama pass@8 outputs re-read with the outcome split (committed wrong / stopped in thinking / truncated) and by MATH level.
 
 Per sample, from the stored end state: correct (strict / lenient), committed wrong (an answer was
 extracted and is wrong), stopped in think (end-of-sequence before </think>), closed without an

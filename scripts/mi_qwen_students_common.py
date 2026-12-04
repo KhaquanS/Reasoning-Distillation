@@ -1,8 +1,8 @@
 """Shared pieces of the Qwen student MI suite (docs/mi_qwen_students.md): models, traces, step boundaries, metric.
 
-Models   anc = LKD epoch 1 (the shared start of LKD-continue and every new-SAE RD run; checkpoints/rd_newsae_student_init
-         holds a copy), lkd = LKD-continue, rd_mod / rd_low / rd_high = new-SAE RD (alpha 0.15 / 0.05 / 0.40)
-Traces   the step-labelled MATH-500 traces of RUN_LOG 8n / 8ai (eval_outputs/rd_newsae/eval_mod/bonds/steps.json): one
+Models   anc = LKD epoch 1 (the shared start of LKD-continue and every RD run; checkpoints/rd_newsae_student_init
+         holds a copy), lkd = LKD-continue, rd_mod / rd_low / rd_high = RD (alpha 0.15 / 0.05 / 0.40)
+Traces   the step-labelled MATH-500 traces (eval_outputs/rd_newsae/eval_mod/bonds/steps.json): one
          finished sample per question from LKD and from RD_mod, prompt + thinking, first MAXTOK tokens. Both models are
          always run on BOTH trace sets, so every comparison is on identical text. Even question index = fit, odd = test.
 Bounds   a step boundary is the position whose next token is the first token of a step (steps split as in

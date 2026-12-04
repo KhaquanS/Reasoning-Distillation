@@ -2,7 +2,7 @@
 # Each regime continues on the next 12,032 ReasonDistill samples.
 # The configs share the continuation settings and vary alpha_align.
 # Run with: python scripts/train.py --config <config-path>
-# New-SAE RD: trained with the awesomeReasonDistill code at commit a25867d, from the repo root (docs/rd_newsae.md).
+# RD: trained with the awesomeReasonDistill code at commit a25867d, from the repo root (docs/RUN_LOG.md).
 
 experiment:
   name: rd_newsae_high
@@ -16,23 +16,23 @@ data:
 
 method:
   name: reasondistill
-  sae_checkpoint: ./checkpoints/rd_newsae_sae/sae.pt                  # SIDE: new SAE (was the HF L16 SAE)
-  reason_score_path: ./checkpoints/rd_newsae_sae/reasonscore.pt    # SIDE: its ReasonScore ranking
-  reasoning_neuron_count: 196                   # SIDE: was 512; ranks 197-512 near-generic
+  sae_checkpoint: ./checkpoints/rd_newsae_sae/sae.pt                  # the SAE (configs/train/sae_norm64_full.yaml)
+  reason_score_path: ./checkpoints/rd_newsae_sae/reasonscore.pt    # its ReasonScore ranking
+  reasoning_neuron_count: 196                   # top-196 ReasonScore features
 
 model:
   teacher: Qwen/Qwen3.5-4B
   student: Qwen/Qwen3.5-2B
   teacher_quantize_8bit: true
-  student_checkpoint: ./checkpoints/rd_newsae_student_init   # SIDE: LKD qwen_logit_kd/epoch_1 + pre-trained head
+  student_checkpoint: ./checkpoints/rd_newsae_student_init   # LKD stage 1 (qwen_logit_kd/epoch_1) + pre-trained head
 
 alignment:
   teacher_align_layer: 16
   student_align_layer: 12
   target_norm: 64.0
   reason_active_threshold: 0.0
-  reason_presence_weight: 0.30     # INCREASED: stronger reasoning presence
-  reason_rank_weight: 0.15         # INCREASED: prioritize top reasoning features
+  reason_presence_weight: 0.30
+  reason_rank_weight: 0.15
 
 training:
   max_length: 2048
@@ -40,11 +40,11 @@ training:
   accum_steps: 128
   epochs: 1
 
-  lr: 3.0e-5                       # INCREASED: more aggressive
-  min_lr: 1.5e-5                   # INCREASED: keeps optimizer active
-  warmup_ratio: 0.04               # Slightly shorter warmup
-  weight_decay: 0.015              # Slightly higher regularization
-  max_grad_norm: 1.2               # INCREASED: allow larger updates
+  lr: 3.0e-5
+  min_lr: 1.5e-5
+  warmup_ratio: 0.04
+  weight_decay: 0.015
+  max_grad_norm: 1.2
   adam_betas: [0.9, 0.98]
 
   scheduler_type: cosine_restarts
@@ -53,9 +53,9 @@ training:
 
 loss:
   temperature: 4.0
-  alpha_kd: 0.30                   # Unchanged
+  alpha_kd: 0.30
   alpha_align: 0.40
-  beta_ce: 0.75                    # DECREASED: reduce task loss dominance
+  beta_ce: 0.75
 
 logging:
   checkpoint_dir: ./checkpoints/rd_newsae_high

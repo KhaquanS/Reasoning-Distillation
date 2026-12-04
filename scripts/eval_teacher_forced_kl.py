@@ -21,7 +21,7 @@ answer). The teacher is loaded in 8-bit exactly as in training
 students were fitted to.
 
 Run:
-  python scripts/eval_teacher_forced_kl.py --no_base --students lkd rd_oct rd_mod --out eval_outputs/rd_newsae/eval_mod/teacher_forced/results.json
+  python scripts/eval_teacher_forced_kl.py --no_base --students lkd rd_mod --out eval_outputs/rd_newsae/eval_mod/teacher_forced/results.json
 """
 
 import argparse
@@ -53,7 +53,6 @@ NAT_RANGE = (160_000, 225_000)
 REPO = "Khaquan/qwen-khaquanS-distillations"
 STUDENTS = {
     "lkd": "qwen-logitKD-final/qwen_logit_kd_continue/epoch_1",
-    "rd": "qwen_reasondistill_final_continue/epoch_1",
 }
 REGIONS = ("think", "close", "answer", "boxed")
 STATS = ("kl1", "kl4", "ent", "nll", "p_eos", "p_close")

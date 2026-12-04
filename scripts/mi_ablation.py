@@ -1,4 +1,4 @@
-"""SAE feature patching and suppression with matched controls (RUN_LOG 8w steps 3-4).
+"""SAE feature patching and suppression with matched controls.
 
 Shares subjects, tokenizer, SAE, calibration (fmax, density) and question splits with
 scripts/mi_steering.py; reads its calib.json and the unsteered traces of its full phase.

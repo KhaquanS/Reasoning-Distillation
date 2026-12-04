@@ -1,13 +1,12 @@
-"""New-SAE experiment (docs/rd_newsae.md): retrain the Qwen3.5-4B layer-16 SAE with input normalisation.
+"""Train the Qwen3.5-4B layer-16 SAE that RD aligns to (docs/RUN_LOG.md), with input normalisation.
 
 Runs the repo's own SAE code (scripts/train_sae.py, training/sae_trainer.py, models/sae.py) unchanged;
 this wrapper patches three things at runtime only, so nothing in the main repo changes:
   1. Norm64Trainer: rescales every activation to norm 64 before the SAE, as the RD alignment loss
-     (losses/alignment_loss.py) and scripts/reason_score.py already do. The old SAE was trained on raw
-     activations (norm ~10-11) but read on norm-64 inputs.
+     (losses/alignment_loss.py) and scripts/reason_score.py do, so the SAE is trained on the inputs it is read on.
   2. The LR schedule length is computed from the measured tokens per step. The repo estimates it as
      max_train_tokens / token_batch_size, but each step only carries one sequence batch (far fewer
-     tokens), so the old run's LR reached 0 at step 3,817 and stayed there (step_4000 == step_8000).
+     tokens), so that estimate would take the LR to 0 early in the run.
   3. ArrowAMDeepSeek: reads the cached AM-DeepSeek arrow shards directly (same rows, same order,
      same "user\\nassistant" text as data_loaders/amdeepseek.py), because the repo loader's offline
      cache lookup fails on this machine. Text is built on the fly; nothing is written to disk.

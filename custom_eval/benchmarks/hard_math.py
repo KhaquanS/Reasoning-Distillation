@@ -1,4 +1,4 @@
-"""Harder math benchmarks (RUN_LOG 8p): recent competitions, OlympiadBench, Omni-MATH.
+"""Harder math benchmarks: recent competitions, OlympiadBench, Omni-MATH.
 
 Each loader fixes the expected item count, drops items listed in
 contamination_excluded.json (>= 10% of their word 13-grams appear in the

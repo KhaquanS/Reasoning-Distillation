@@ -1,5 +1,5 @@
-# Logit KD continuation matching configs/train/qwen_reasondistill_final_continue.yaml.
-# Initialize from the first KD stage, then train on the next 12,032 examples.
+# Logit KD, stage 2 (LKD-continue): from stage 1, the next 12,032 rows; same settings as RD's
+# phase 2 (configs/train/rd_newsae_*.yaml) except the alignment term.
 # Run: python scripts/train.py --config configs/train/qwen_logit_kd_continue.yaml
 
 experiment:

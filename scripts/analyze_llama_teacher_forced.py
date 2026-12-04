@@ -1,4 +1,4 @@
-"""Analysis of scripts/eval_llama_teacher_forced_kl.py (Llama arm version of RUN_LOG 8f).
+"""Analysis of scripts/eval_llama_teacher_forced_kl.py (Llama arm).
 
 Per domain (heldout am_0.5M / insample am_0.9M), region (think / answer / boxed) and position
 window (lt512 = inside the 512-token training context, ge512 = beyond it): pooled per-token means

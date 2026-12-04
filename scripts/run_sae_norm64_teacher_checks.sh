@@ -1,6 +1,6 @@
 #!/bin/bash
-# Checks 1-3 in GPU order: calib -> patch/attribution (checks 2a, 3) -> student probe (check 1) -> sfull (check 2b).
-# Each step resumes from its outputs; retried up to 3 times.
+# Teacher and student checks of the RD feature set, in GPU order: calibration -> teacher ablation and attribution ->
+# student read-out -> teacher generation with the features removed. Each step resumes from its outputs; retried up to 3 times.
 cd "$(dirname "$0")/.."
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 PY=${PYF:-venv_fla/bin/python}; R=eval_outputs/rd_newsae/teacher_mi; L=logs/rd_newsae/teacher_checks.log

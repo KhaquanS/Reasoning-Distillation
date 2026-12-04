@@ -1,5 +1,3 @@
-old_hf_sae                   input raw  FVE -0.611  L0     0.0  dead 0.952  latents>=20 tokens      0  reasoning latents    0  (tokens 59371, reasoning-vocab tokens 1016)
-old_hf_sae                   input n64  FVE -0.653  L0     0.1  dead 0.915  latents>=20 tokens      0  reasoning latents    0  (tokens 59371, reasoning-vocab tokens 1016)
 pilot_norm_l1_0015           input n64  FVE +0.373  L0   787.5  dead 0.002  latents>=20 tokens  33484  reasoning latents   41  (tokens 59371, reasoning-vocab tokens 1016)
 pilot_norm_l1_5              input n64  FVE -0.656  L0     0.1  dead 0.918  latents>=20 tokens      0  reasoning latents    0  (tokens 59371, reasoning-vocab tokens 1016)
 pilot_raw_l1_0015            input raw  FVE -0.630  L0    39.9  dead 0.012  latents>=20 tokens  25333  reasoning latents    0  (tokens 59371, reasoning-vocab tokens 1016)

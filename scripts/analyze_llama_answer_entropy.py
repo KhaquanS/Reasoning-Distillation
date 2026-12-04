@@ -1,4 +1,4 @@
-"""Llama arm: answer-token entropy on GSM8K finished traces, RD - LKD paired per question (RUN_LOG 8u).
+"""Llama arm: answer-token entropy on GSM8K finished traces, RD - LKD paired per question.
 
 Reads eval_outputs/llama_bonds/entropy/rows.json (written by scripts/eval_llama_bonds.py). Three pairings:
 each model scoring its own text, both scoring RD's text, both scoring LKD's text. Bootstrap 5,000.

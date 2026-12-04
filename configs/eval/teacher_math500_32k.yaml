@@ -3,7 +3,7 @@
 # censored. This reruns the teacher where the students' wrong-vs-truncate split
 # was measured and RD's committed-wrong excess is significant (61 vs 35, p=0.010).
 #
-# Questions answered, scored strict AND lenient (RUN_LOG §8d):
+# Questions answered, scored strict AND lenient:
 #   - does the teacher stop inside <think> (RD's EOS-in-think habit)?
 #   - does it commit to wrong answers when it has room?
 #   - length / truncation vs both students at the same budget.

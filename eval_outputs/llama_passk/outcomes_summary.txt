@@ -1,0 +1,72 @@
+
+## gsm8k: 1319 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.113 / 0.115  +0.3 pp [-0.5, +1.0] p=0.4744
+  lenient           0.114 / 0.116  +0.2 pp [-0.5, +1.0] p=0.5680
+  committed_wrong   0.502 / 0.485  -1.7 pp [-2.9, -0.4] p=0.0068
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.384 / 0.399  +1.5 pp [+0.3, +2.6] p=0.0152
+  pass@8 (strict)   0.387 / 0.393  LKD-only 143 RD-only 152 sign p=0.641 | all 8 correct 2 / 6 | >=4 of 8 107 / 103
+
+## math500: 500 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.015 / 0.018  +0.3 pp [-0.2, +0.9] p=0.2452
+  lenient           0.015 / 0.018  +0.3 pp [-0.2, +0.8] p=0.2880
+  committed_wrong   0.271 / 0.241  -2.9 pp [-4.6, -1.2] p=0.0016
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.715 / 0.741  +2.6 pp [+0.9, +4.3] p=0.0032
+  pass@8 (strict)   0.084 / 0.094  LKD-only 22 RD-only 27 sign p=0.568 | all 8 correct 0 / 0 | >=4 of 8 2 / 1
+
+## math500 level 1: 43 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.047 / 0.061  +1.5 pp [-1.5, +4.7] p=0.4316
+  lenient           0.049 / 0.061  +1.2 pp [-2.0, +4.4] p=0.5708
+  committed_wrong   0.439 / 0.369  -7.0 pp [-14.0, +0.6] p=0.0808
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.512 / 0.570  +5.8 pp [-2.3, +13.4] p=0.1704
+  pass@8 (strict)   0.279 / 0.279  LKD-only 7 RD-only 7 sign p=1.000 | all 8 correct 0 / 0 | >=4 of 8 0 / 0
+
+## math500 level 2: 90 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.032 / 0.044  +1.2 pp [-0.6, +3.3] p=0.2356
+  lenient           0.032 / 0.044  +1.2 pp [-0.6, +3.3] p=0.2356
+  committed_wrong   0.378 / 0.372  -0.6 pp [-5.3, +3.9] p=0.7984
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.592 / 0.583  -0.8 pp [-5.4, +3.9] p=0.7664
+  pass@8 (strict)   0.178 / 0.200  LKD-only 7 RD-only 9 sign p=0.804 | all 8 correct 0 / 0 | >=4 of 8 1 / 1
+
+## math500 level 1+2: 133 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.037 / 0.050  +1.3 pp [-0.4, +3.1] p=0.1420
+  lenient           0.038 / 0.050  +1.2 pp [-0.5, +3.0] p=0.1792
+  committed_wrong   0.398 / 0.371  -2.6 pp [-6.5, +1.3] p=0.1936
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.566 / 0.579  +1.3 pp [-2.6, +5.4] p=0.5320
+  pass@8 (strict)   0.211 / 0.226  LKD-only 14 RD-only 16 sign p=0.856 | all 8 correct 0 / 0 | >=4 of 8 1 / 1
+
+## math500 level 3: 105 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.020 / 0.015  -0.5 pp [-1.5, +0.5] p=0.4036
+  lenient           0.020 / 0.015  -0.5 pp [-1.5, +0.5] p=0.4036
+  committed_wrong   0.310 / 0.288  -2.1 pp [-6.8, +2.4] p=0.3628
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.670 / 0.698  +2.7 pp [-1.7, +7.4] p=0.2400
+  pass@8 (strict)   0.105 / 0.105  LKD-only 5 RD-only 5 sign p=1.000 | all 8 correct 0 / 0 | >=4 of 8 1 / 0
+
+## math500 level 4+5: 262 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.001 / 0.003  +0.1 pp [-0.1, +0.4] p=0.4056
+  lenient           0.001 / 0.003  +0.1 pp [-0.1, +0.4] p=0.4056
+  committed_wrong   0.190 / 0.156  -3.4 pp [-5.2, -1.5] p=0.0002
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.809 / 0.841  +3.2 pp [+1.4, +5.1] p=0.0004
+  pass@8 (strict)   0.011 / 0.023  LKD-only 3 RD-only 6 sign p=0.508 | all 8 correct 0 / 0 | >=4 of 8 0 / 0
+
+## aime25: 30 questions x 8 samples, LKD / RD, RD-LKD (per-sample rate, paired per question)
+  strict            0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  lenient           0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  committed_wrong   0.021 / 0.004  -1.7 pp [-4.2, +0.4] p=0.1740
+  stopped_in_think  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  closed_no_answer  0.000 / 0.000  +0.0 pp [+0.0, +0.0] p=1.0000
+  truncated         0.979 / 0.996  +1.7 pp [-0.4, +4.2] p=0.1740
+  pass@8 (strict)   0.000 / 0.000  LKD-only 0 RD-only 0 sign p=1.000 | all 8 correct 0 / 0 | >=4 of 8 0 / 0

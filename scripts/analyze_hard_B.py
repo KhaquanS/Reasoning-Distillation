@@ -1,16 +1,16 @@
-"""Set B (RUN_LOG 8q): AIME 2024, HMMT Feb 2025, BRUMO 2025, CMIMC 2025; 4 samples, 16k.
-New RD vs LKD, paired per problem: per-sample accuracy (strict and lenient), pass@4,
+"""AIME 2024, HMMT Feb 2025, BRUMO 2025, CMIMC 2025; 4 samples, 16k.
+RD vs LKD, paired per problem: per-sample accuracy (strict and lenient), pass@4,
 outcome split; per competition and pooled (bootstrap over problems, sign tests).
 
 Run: python scripts/analyze_hard_B.py [LKD=<dir/model-name>] [RD=<dir/model-name>]
-     reads <dir/model-name>__<bench>.json; defaults: LKD-continue and October RD in eval_outputs/hard_math/B/.
-     "LKD" and "RD" are only the column labels: the new-SAE suite passes RD_mod as RD, and October RD as LKD."""
+     reads <dir/model-name>__<bench>.json; defaults: LKD-continue and RD (alpha 0.15)."""
 import json, random, sys
 from math import comb
 sys.path.insert(0, ".")
 from custom_eval.math_scoring import aime_exact_match, extract_boxed_answer, math_equivalent
 B = "eval_outputs/hard_math/B/"
-FILES = {"L": B + "qwen-logit-kd-continue-epoch_1-think", "R": B + "qwen-reasondistill-october-continue-epoch_1-think"}
+FILES = {"L": B + "qwen-logit-kd-continue-epoch_1-think",
+         "R": "eval_outputs/rd_newsae/eval_mod/hard_math/B/qwen-rd-newsae-moderate-final-think"}
 for _a in sys.argv[1:]:
     _k, _v = _a.split("=", 1); FILES[{"LKD": "L", "RD": "R"}[_k]] = _v
 def sign(a, b):

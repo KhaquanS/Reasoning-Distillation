@@ -1,5 +1,5 @@
 #!/bin/bash
-# MATH-500 @32k for new-SAE RD high then moderate (run from repo root). One log per level.
+# MATH-500 @32k for RD high then moderate (run from repo root). One log per level.
 cd "$(dirname "$0")/.."
 PY=${PY:-python}          # main environment (requirements.txt); set PY=/path/to/venv/bin/python
 C=configs/eval; L=eval_outputs/rd_newsae/eval; mkdir -p $L

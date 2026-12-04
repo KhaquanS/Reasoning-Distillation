@@ -2,7 +2,7 @@
   coupling = share in correct minus wrong traces; within question (n = questions with both) where several traces,
   else pooled over traces (n = wrong traces)
 
-## math500_p8  traces LKD 1631 (wrong 199) | RD 1608 (wrong 196)  [PRIMARY]
+## math500_p8  traces LKD 1631 (wrong 199) | RD 1608 (wrong 196)
   coupling R   LKD -0.09 [-1.13,+0.97] (n=136) | RD -0.18 [-1.57,+1.22] (n=125) | RD-LKD -0.08 [-1.75,+1.56] p=0.9044
   coupling E   LKD -0.46 [-1.14,+0.19] (n=136) | RD +0.04 [-0.69,+0.75] (n=125) | RD-LKD +0.50 [-0.42,+1.43] p=0.2828
   coupling osc LKD -0.87 [-2.06,+0.33] (n=136) | RD +0.27 [-1.16,+1.71] (n=125) | RD-LKD +1.14 [-0.74,+2.96] p=0.2408

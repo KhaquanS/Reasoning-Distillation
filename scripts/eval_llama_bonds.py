@@ -1,4 +1,4 @@
-"""CoT bond structure (Chen et al. 2026; RUN_LOG 8n families A-E) for the Llama arm.
+"""CoT bond structure (Chen et al. 2026) for the Llama arm.
 
 Texts: the Llama pass@8 GSM8K outputs (eval_outputs/llama_passk); one finished sample per
 question per model (the lowest-index sample that did not hit the cap or loop), only questions

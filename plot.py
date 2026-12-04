@@ -9,7 +9,7 @@ script rebuilds a monotonic x-axis across epochs before plotting.
 
 Usage:
     python plot.py path/to/training_loss.csv
-    python plot.py path/to/training_loss.csv --config configs/qwen_reasondistill_final.yaml
+    python plot.py path/to/training_loss.csv --config configs/train/qwen_logit_kd.yaml
     python plot.py path/to/training_loss.csv --config run.yaml --save --out figures/loss_lr
 
 The figure is only written to disk when --save is passed; otherwise it is

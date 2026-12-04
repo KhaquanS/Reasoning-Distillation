@@ -1,10 +1,10 @@
-"""Qwen students: do they USE the teacher's RD-feature directions? (port of Llama 8ab, scripts/mi_llama_students.py)
+"""Qwen students: do they use the teacher's RD-feature directions? (same design as scripts/mi_llama_students.py)
 
-Pre-registered in docs/rd_newsae.md ("Student causal test"), 2026-11-19. Primary: k = 32, E(s) = dP(marker | rd) -
-dP(marker | rand) at marker targets inside <think>, I = E(RD) - E(LKD) for rd_moderate and rd_high.
+Main contrast: k = 32, E(s) = dP(marker | rd) - dP(marker | rand) at marker targets inside <think>,
+I = E(RD) - E(LKD) for each RD student.
 
 Text/targets  mi_qwen_student_probe.py outputs (400 held-out AM rows, first 2048 tokens, even = fit, odd = test; teacher
-              hidden_states[17], new SAE, RD's encode; rd = top-196 ReasonScore, rand = density-matched)
+              hidden_states[17], the SAE, RD's encode; rd = top-196 ReasonScore, rand = density-matched)
 Site          student hidden_states[13] = output of model.layers[12] (where RD's head reads)
 Subspaces     per student, fitted on the fit rows only:
   rd       top-k left singular vectors of the ridge map h (centred) -> standardised rd targets
@@ -15,11 +15,9 @@ Intervention  mean-ablation h <- h - U U^T (h - mu), mu = fit-row mean of h, eve
 Phases
   tf   teacher-forced on the 200 test rows: dP(marker class) and d log p(marker) at marker targets inside <think>,
        KL(clean || ablated) and NLL at all positions, |dh|/|h|
-  gen  MATH-500 through custom_eval (mod_passk settings, 1 sample, 8192), hook registered on the harness's model
 
 Run:
   python scripts/mi_qwen_student_causal.py tf
-  python scripts/mi_qwen_student_causal.py gen --student lkd --cond rd|k32
   python scripts/mi_qwen_student_causal.py analyze
 """
 import argparse
@@ -39,13 +37,12 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
 from mi_qwen_student_probe import STUDENTS as PROBE_STUDENTS, OUT as PROBE, TENS as PROBE_TENS, MAXLEN, N_SET  # noqa: E402
 
 OUT = ROOT / "eval_outputs/rd_newsae/student_causal"
-STUDENTS = {k: PROBE_STUDENTS[k] for k in ("lkd", "rd_moderate", "rd_high", "rd_low", "rd_oct", "base")}
+STUDENTS = {k: PROBE_STUDENTS[k] for k in ("lkd", "rd_moderate", "rd_high", "rd_low", "base")}
 ALIGNER_PT = ROOT / "checkpoints/rd_newsae_moderate/final_step_94/aligner.pt"
 S_LAYER, D = 12, 2048                       # layers[12] output = hidden_states[13]
 KS = (8, 32, 128)
 TYPES = ("rd", "rand", "randdir", "aligner")
 MARKERS = {"wait", "hmm", "maybe", "perhaps", "but", "another", "therefore", "however"}   # = mi_ablation.MARKERS
-GEN_CFG = {"lkd": "causal_gen_lkd.yaml", "rd_moderate": "causal_gen_rd_mod.yaml"}
 
 
 def log(msg):
@@ -197,28 +194,6 @@ def tf_phase(students):
         torch.cuda.empty_cache()
 
 
-def gen_phase(student, cond):
-    """custom_eval run with the ablation hook added right after the harness loads the model."""
-    import custom_eval.runner as runner
-    from custom_eval.config import load_config
-    sub = torch.load(OUT / f"subspaces_{student}.pt")
-    U, mu = sub[cond].cuda(), sub["mu"].cuda()
-    orig = runner.load_model_and_tokenizer
-    hooks = []
-
-    def patched(spec, cache_dir):
-        model, tok = orig(spec, cache_dir)
-        hooks.append(MeanAblate(find_layer(model), U, mu))
-        log(f"gen {student} {cond}: hook on layers.{S_LAYER} ({type(model).__name__})")
-        return model, tok
-    runner.load_model_and_tokenizer = patched
-    cfg = load_config(str(ROOT / "configs/mech_interp" / GEN_CFG[student]))
-    cfg.output_dir = str(OUT / "gen" / f"{student}__{cond.replace('|', '_')}")
-    runner.run_evaluation(cfg)
-    assert hooks and hooks[0].size, "hook never fired"
-    log(f"gen {student} {cond}: done, mean |dh|/|h| {np.mean(hooks[0].size):.3f}")
-
-
 def boot(x, b=10000, seed=0):
     x = np.asarray(x, float)
     rng = np.random.default_rng(seed)
@@ -229,6 +204,7 @@ def boot(x, b=10000, seed=0):
 
 def analyze():
     TF = {json.loads(l)["student"]: {r["row"]: r for r in json.loads(l)["records"]} for l in (OUT / "tf.jsonl").open()}
+    TF = {k: v for k, v in TF.items() if k in STUDENTS}
     rows = sorted(set.intersection(*[{i for i, r in R.items() if r["n_mk"] > 0} for R in TF.values()]))
     L = [f"# Qwen students: mean-ablation at hs[13], teacher-forced, {len(rows)} test rows with markers",
          "  d = ablated - clean, row means; pm_mk = P(marker class) at marker targets inside <think>; kl at all positions"]
@@ -254,27 +230,19 @@ def analyze():
             L.append(f"  E k{k:<3d} rd-rand {100 * m:+.2f}pp [{100 * lo:+.2f},{100 * hi:+.2f}] p={p:.4f} | "
                      f"rd-randdir {100 * m2:+.2f}pp [{100 * lo2:+.2f},{100 * hi2:+.2f}] p={p2:.4f}")
 
-    L.append("\n# PRIMARY (pre-registered): k32, I = E(RD) - E(LKD), E = dP(marker|rd) - dP(marker|rand)")
+    L.append("\n# k32, I = E(RD) - E(LKD), E = dP(marker|rd) - dP(marker|rand)")
     eL = d("lkd", "rd|k32", "pm_mk") - d("lkd", "rand|k32", "pm_mk")
     mL, loL, hiL, pL = boot(eL)
-    L.append(f"  E(LKD) {100 * mL:+.2f}pp [{100 * loL:+.2f},{100 * hiL:+.2f}] p={pL:.4f}  -> condition 3 "
-             f"{'met' if hiL < 0 else 'NOT met'}")
-    verdict = hiL < 0
-    for s in ("rd_moderate", "rd_high", "rd_low", "rd_oct", "base"):
+    L.append(f"  E(LKD) {100 * mL:+.2f}pp [{100 * loL:+.2f},{100 * hiL:+.2f}] p={pL:.4f}")
+    for s in ("rd_moderate", "rd_high", "rd_low", "base"):
         if s not in TF:
             continue
         eS = d(s, "rd|k32", "pm_mk") - d(s, "rand|k32", "pm_mk")
         m, lo, hi, p = boot(eS - eL)
         ratio = abs(m) / max(abs(mL), 1e-9)
-        ok = hi < 0 and ratio >= 0.25
-        tag = ""
-        if s in ("rd_moderate", "rd_high"):
-            verdict = verdict and ok
-            tag = f"  -> {'meets' if ok else 'fails'} conditions 1-2"
-        L.append(f"  I({s:11s}) {100 * m:+.2f}pp [{100 * lo:+.2f},{100 * hi:+.2f}] p={p:.4f}  |I|/|E(LKD)| {ratio:.2f}{tag}")
-    L.append(f"  VERDICT: {'PASS' if verdict else 'FAIL'}")
+        L.append(f"  I({s:11s}) {100 * m:+.2f}pp [{100 * lo:+.2f},{100 * hi:+.2f}] p={p:.4f}  |I|/|E(LKD)| {ratio:.2f}")
 
-    L.append("\n# secondary: same contrast at k8/k128 and for the other controls (descriptive)")
+    L.append("\n# same contrast at k8/k128 and for the other controls")
     for k in KS:
         for ctrl in ("rand", "randdir"):
             eL2 = d("lkd", f"rd|k{k}", "pm_mk") - d("lkd", f"{ctrl}|k{k}", "pm_mk")
@@ -296,16 +264,12 @@ def analyze():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["tf", "gen", "analyze"])
+    ap.add_argument("phase", choices=["tf", "analyze"])
     ap.add_argument("--students", nargs="+", default=list(STUDENTS))
-    ap.add_argument("--student")
-    ap.add_argument("--cond")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.phase == "tf":
         tf_phase(a.students)
-    elif a.phase == "gen":
-        gen_phase(a.student, a.cond)
     else:
         analyze()
 

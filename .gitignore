@@ -4,10 +4,10 @@ eval_outputs/**
 !eval_outputs/**/
 !eval_outputs/**/analysis*.txt
 !eval_outputs/**/summary*.txt
+!eval_outputs/**/*_summary.txt
 !eval_outputs/rd_newsae/sae/*.txt
 !eval_outputs/rd_newsae/head_check.txt
 !eval_outputs/rd_newsae/pretrain_head.out
-!eval_outputs/rd_newsae/vast_probe_analysis.txt
 !eval_outputs/rd_newsae/eval_mod/bonds/reflection_coupling.txt
 
 # Weights, caches, environments, logs

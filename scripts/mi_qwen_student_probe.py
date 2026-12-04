@@ -1,16 +1,13 @@
-"""Check 1 · Headroom: can the existing Qwen students already read the new SAE's RD features?
-
-If LKD's student already carries the teacher's top-196 ReasonScore features about as well as a linear
-read-out can get, RD (which trains the student to carry them) has little to add.
+"""How well can each Qwen student linearly read out the teacher's RD features?
 
 Text    400 held-out AM-DeepSeek math rows (row 531,000+, past RD/LKD training rows 0-52,031),
         "user\\nassistant" as in training, first 2048 tokens; even rows = train (80% fit / 20% lambda),
         odd rows = test
 Targets teacher Qwen3.5-4B 8-bit (as RD training), hidden_states[17], RD trainer's encode with the
-        new SAE (h * 64/|h|, ReLU encode, x decoder-column norm). rd = top-196 ReasonScore,
+        SAE (h * 64/|h|, ReLU encode, x decoder-column norm). rd = top-196 ReasonScore,
         rand = 196 density-matched random features (half-decade bins, as mi_students_llama)
 Probes  ridge, LayerNorm (no affine) + bias, closed form, lambda on the 20% split, per student layer
-        hidden_states[1..24]; students base Qwen3.5-2B / LKD / October RD (aligned to the dead SAE)
+        hidden_states[1..24]; students base Qwen3.5-2B / LKD / RD
 Ceiling the same ridge from the teacher's own hidden_states[17] (what a linear read-out of the
         teacher's state reaches; features are ReLU of it, so < 1)
 Stats   per test sequence sums so R^2 can be bootstrapped over sequences.
@@ -38,9 +35,8 @@ SAE_PT = ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/final/sae.pt"
 RANK_PT = ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/reasonscore/reasonscore.pt"
 SNAP = ROOT / "cache/models--Khaquan--qwen-khaquanS-distillations/snapshots/e3a06f557af2163c6af19a730242bfcdc8b98783"
 STUDENTS = {"base": "Qwen/Qwen3.5-2B",
-            "lkd": str(SNAP / "qwen-logitKD-final/qwen_logit_kd_continue/epoch_1"),
-            "rd_oct": str(SNAP / "qwen-reasondistill-october/qwen_reasondistill_final_continue/epoch_1")}
-# new-SAE RD warm-start runs (Vast, 2026-11-13)
+            "lkd": str(SNAP / "qwen-logitKD-final/qwen_logit_kd_continue/epoch_1")}
+# RD runs (alpha 0.05 / 0.15 / 0.40; Vast, 2026-11-13)
 NEW = {f"rd_{lvl}{tag}": str(ROOT / "checkpoints" / f"rd_newsae_{lvl}" / d)
        for lvl in ("low", "moderate", "high") for tag, d in (("", "final_step_94"), ("_h", "step_47_halfway"))}
 STUDENTS.update({k: v for k, v in NEW.items() if (Path(v) / "model.safetensors").exists()})
@@ -223,7 +219,7 @@ def analyze():
     sets = {"rd": slice(0, N_SET), "rand": slice(N_SET, 2 * N_SET)}
     _, nz = r2(P["lkd"]["ridge"][:, 0])
     live = nz >= 20
-    lines = ["# Check 1 · Headroom: ridge R^2 of the new SAE's features from each model (400 held-out texts, 2048 tok)",
+    lines = ["# Ridge R^2 of the teacher's SAE features from each model (400 held-out texts, 2048 tok)",
              f"live features (>= 20 nonzero test tokens): rd {int(live[sets['rd']].sum())}/196, rand {int(live[sets['rand']].sum())}/196",
              "mean R^2 over live features; ceiling = ridge from the teacher's own hidden_states[17]"]
 
@@ -242,7 +238,7 @@ def analyze():
                          f"all layers " + " ".join(f"{x:.2f}" for x in per))
     lines.append(f"\n## paired differences at hs[{S_HS}] (bootstrap over test texts, 1000)")
     for sname, sl in sets.items():
-        for a, b in (("lkd", "base"), ("rd_oct", "lkd"), ("teacher_ceiling", "lkd")):
+        for a, b in (("lkd", "base"), ("teacher_ceiling", "lkd")):
             la = 0 if a == "teacher_ceiling" else S_HS - 1
             A, Bm = P[a]["ridge"][:, la], P[b]["ridge"][:, S_HS - 1]
             d0 = m(A, sl) - m(Bm, sl)
@@ -251,7 +247,7 @@ def analyze():
             lines.append(f"  {sname:4s} {a:15s} - {b:5s} {d0:+.4f} [{np.percentile(bs, 2.5):+.4f},{np.percentile(bs, 97.5):+.4f}] p={pv:.3f}")
     new = [s for s in STUDENTS if s in NEW]
     if new:
-        lines.append(f"\n## new-SAE RD vs LKD-continue at hs[{S_HS}]: gain on rd set, on rand set, and rd-gain minus rand-gain")
+        lines.append(f"\n## RD vs LKD-continue at hs[{S_HS}]: gain on rd set, on rand set, and rd-gain minus rand-gain")
         for s in new:
             A, Bm = P[s]["ridge"][:, S_HS - 1], P["lkd"]["ridge"][:, S_HS - 1]
             row = []

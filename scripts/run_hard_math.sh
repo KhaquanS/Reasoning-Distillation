@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Harder benchmarks A -> B -> C (RUN_LOG 8q), in venv_fla.
+# Harder benchmarks A -> B -> C, in venv_fla.
 cd "$(dirname "$0")/.."
 PY=${PYF:-venv_fla/bin/python}
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTORCH_ALLOC_CONF=expandable_segments:True

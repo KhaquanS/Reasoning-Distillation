@@ -2,7 +2,7 @@
 
 Each item is a problem plus a step-by-step solution; the gold label is the index of the
 first wrong paragraph, or -1 if the solution is fully correct. The prompt is the paper's
-official critique template. Subset (RUN_LOG 8s): all 400 GSM8K items and a fixed random
+official critique template. Subset: all 400 GSM8K items and a fixed random
 400 (seed 0) from each of MATH, OlympiadBench and Omni-MATH = 1,600 items.
 Scoring: exact match of the boxed integer index. The paper's headline metric is F1, the
 harmonic mean of accuracy on erroneous and on correct solutions (computed in analysis).

@@ -1,6 +1,6 @@
 """Exp 2 · Feature breakdown: which of the 196 RD features did RD's student gain on, and what are they?
 
-Uses the probe phase of mi_llama_students.py (RUN_LOG 8aa): per-sequence ridge stats at h[11]
+Uses the probe phase of mi_llama_students.py: per-sequence ridge stats at h[11]
 for LKD and RD on the 400 held-out test texts, and the teacher targets.
 
 Per feature (live = >= 20 nonzero test tokens):

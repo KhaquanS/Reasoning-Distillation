@@ -1,4 +1,4 @@
-"""ProcessBench (RUN_LOG 8s): LKD vs October RD, earliest-error identification.
+"""ProcessBench: RD (alpha 0.15) vs LKD, earliest-error identification.
 
 Per split and pooled: accuracy on erroneous solutions, on correct solutions, official F1
 (harmonic mean; an invalid answer counts as wrong), the same restricted to items where the
@@ -11,12 +11,11 @@ import json, random, re, sys
 from collections import Counter
 from math import comb
 
-D = "eval_outputs/processbench/"
-NAMES = {"LKD": "qwen-logit-kd-continue-epoch_1-think", "RD": "qwen-reasondistill-october-continue-epoch_1-think"}
+NAMES = {"LKD": "eval_outputs/processbench/qwen-logit-kd-continue-epoch_1-think",
+         "RD": "eval_outputs/rd_newsae/eval_mod/processbench/qwen-rd-newsae-moderate-final-think"}
 TAGS = "--boxed-only" not in sys.argv
-# Optional result files: LKD=<results.json> RD=<results.json> ("LKD"/"RD" are only the column labels; the
-# new-SAE suite passes RD_mod as RD, and October RD as LKD). Default: the LKD and October RD runs above.
-FILES = {m: D + f"{n}__processbench.json" for m, n in NAMES.items()}
+# Optional result files: LKD=<results.json> RD=<results.json>. Default: the LKD and RD runs above.
+FILES = {m: f"{n}__processbench.json" for m, n in NAMES.items()}
 FILES.update(a.split("=", 1) for a in sys.argv[1:] if a.split("=", 1)[0] in NAMES)
 SPLITS = ("gsm8k", "math", "olympiadbench", "omnimath")
 

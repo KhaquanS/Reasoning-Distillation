@@ -1,16 +1,14 @@
-"""SAE feature steering, redone with the defects of unified_sweep fixed (RUN_LOG 8w).
+"""SAE feature steering with matched controls.
 
-Subjects are entries in SUBJECTS; the Llama teacher is the first. Qwen (after an SAE retrain) and
-the students (directions from fitted probes) are added as further entries, same phases.
+Subjects are entries in SUBJECTS: the Llama teacher and the Qwen teacher (scripts/mi_qwen_teacher_newsae.py).
 
-Fixes relative to KnowledgeDistillation/base/reasoning_neurons_validation/unified_sweep:
+Method:
   - tokenizer built from tokenizer.json (the hub AutoTokenizer under transformers 5.8 drops spaces
     and BOS), real chat template, prompt ends "<think>\\n"
-  - fmax = 0.98 quantile of a feature's NONZERO activations (the old all-token quantile was 0 for
-    any feature firing on <2% of tokens, so "top-1" steered nothing); features with <20 nonzero
-    calibration activations are reported and skipped, top-k = the first k ACTIVE features by rank
+  - fmax = 0.98 quantile of a feature's NONZERO activations (an all-token quantile is 0 for any
+    feature firing on <2% of tokens); features with <20 nonzero calibration activations are reported
+    and skipped, top-k = the first k ACTIVE features by rank
   - the SAE reads h * 64/|h|, so a step v in SAE space is h + (|h|/64) * v in the residual
-    (the old script added v unscaled: ~3.5x too large at L19, median |h| 18)
   - strength is set as r = |delta|/|h| along u = v/|v|, v = sum_k fmax_k W_dec[:,k]. The paper's
     gamma * sum_k fmax_k W_dec_k grows with k (one feature at gamma 1 is 0.02-0.32 |h|, fifteen
     summed are 1.1 |h|: the smoke run at gamma 2 was gibberish), so gamma is not comparable
@@ -51,12 +49,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from custom_eval.math_scoring import extract_boxed_answer, math_equivalent  # noqa: E402
 
-# Hugging Face hub cache (HF_HUB_CACHE / HF_HOME aware; default ~/.cache/huggingface/hub)
-from huggingface_hub.constants import HF_HUB_CACHE  # noqa: E402
 # Llama teacher SAE + ReasonScore (KnowledgeDistillation project); set KD_BASE_DIR on another machine
 KD_BASE = Path(os.environ.get("KD_BASE_DIR", "/home/cs/Desktop/KD/KnowledgeDistillation/base"))
-QWEN_SAE = Path(HF_HUB_CACHE, "models--Khaquan--qwen-khaquanS-distillations/snapshots/"
-                "1a0cc88b882e2001410b28cafefd54816e6ed66e/qwen-3.5-4B-L16_16x-SAE")
 SUBJECTS = {
     "llama_teacher": {
         "model": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
@@ -67,14 +61,14 @@ SUBJECTS = {
         "bos": "<｜begin▁of▁sentence｜>", "user": "<｜User｜>", "assistant": "<｜Assistant｜>",
         "eos": "<｜end▁of▁sentence｜>",
     },
-    # The SAE/feature set RD-Qwen aligned to, read exactly as the RD trainer read it:
-    # hidden_states[16] = output of layers[15], rescaled to norm 64, top-512 of reasonscore.pt.
-    # (RUN_LOG 8g/8j: this SAE has FVE < 0 and 31/512 of the set ever nonzero; run as specified.)
+    # The SAE and feature set RD-Qwen aligns to, read as the RD trainer reads it:
+    # hidden_states[17] = output of layers[16], rescaled to norm 64, top-196 of the ReasonScore ranking.
     "qwen_teacher": {
         "model": "Qwen/Qwen3.5-4B", "cache_dir": str(ROOT / "cache"), "chat": True,
-        "layer": 15,
-        "sae": QWEN_SAE / "sae.pt", "ranking": QWEN_SAE / "reasonscore.pt",
-        "sae_norm": 64.0, "n_ranked": 512,
+        "layer": 16,
+        "sae": ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/final/sae.pt",
+        "ranking": ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/reasonscore/reasonscore.pt",
+        "sae_norm": 64.0, "n_ranked": 196,
         "eos": "<|im_end|>", "pad": "<|endoftext|>",
         "cache": "incremental",          # hybrid linear attention: KV slicing does not apply
         "slots": 24, "grid_bs": 25,

@@ -53,9 +53,7 @@ from custom_eval.modeling import load_model_and_tokenizer
 REPO = "Khaquan/qwen-khaquanS-distillations"
 MODELS = {
     "lkd": "qwen-logitKD-final/qwen_logit_kd_continue/epoch_1",
-    "rd": "qwen_reasondistill_final_continue/epoch_1",
-    "rd_oct": "qwen-reasondistill-october/qwen_reasondistill_final_continue/epoch_1",
-    # new-SAE RD moderate (docs/rd_newsae.md), local checkpoint
+    # RD alpha 0.15 (docs/RUN_LOG.md), local checkpoint
     "rd_mod": str(ROOT / "checkpoints/rd_newsae_moderate/final_step_94"),
 }
 

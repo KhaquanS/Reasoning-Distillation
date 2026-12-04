@@ -1,7 +1,7 @@
 # qwen_teacher_l16n64 patching: 385 traces
-  attribution rank, rd k15: mean attr +7.95e-05 (random sets +2.31e-05, max +5.88e-05); median rank 1401/65536; in top-200 4 (random [0, 1, 1, 0, 0])
-  attribution rank, rd k50: mean attr +5.22e-04 (random sets +1.99e-08, max +2.01e-05); median rank 364/65536; in top-200 20 (random [2, 2, 0, 3, 1])
-  attribution rank, rd k0: mean attr +3.46e-04 (random sets -3.81e-06, max +1.12e-05); median rank 927/65536; in top-200 60 (random [3, 2, 4, 2, 3])
+  attribution rank, rd k15: mean attr +7.95e-05 (random sets +2.31e-05, max +5.88e-05); median rank 1401/40960; in top-200 4 (random [0, 1, 1, 0, 0])
+  attribution rank, rd k50: mean attr +5.22e-04 (random sets +1.99e-08, max +2.01e-05); median rank 364/40960; in top-200 20 (random [2, 2, 0, 3, 1])
+  attribution rank, rd k0: mean attr +3.46e-04 (random sets -3.81e-06, max +1.12e-05); median rank 927/40960; in top-200 60 (random [3, 2, 4, 2, 3])
   attr top-50 overlap with the ReasonScore set: 23
 
 ## NECESSITY: ablate at marker positions  (level per condition; rd - rand(mean of 5); rd - randdir), bootstrap over traces

@@ -1,4 +1,4 @@
-"""Analysis of scripts/eval_llama_budget_forcing.py (Llama arm version of RUN_LOG 8i).
+"""Analysis of scripts/eval_llama_budget_forcing.py (Llama arm).
 
 Per bench tag and budget: hard_strict / hard_lenient / forced accuracy per model (4 samples),
 RD - LKD paired per question (bootstrap over questions); forced-only accuracy (samples that had to

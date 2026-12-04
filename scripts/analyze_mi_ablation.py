@@ -39,10 +39,11 @@ def patch():
     T = [json.loads(l) for l in (D / "patch.jsonl").open()]
     print(f"# {SUBJ} patching: {len(T)} traces")
     s = json.loads((D / "attribution_summary.json").read_text())
+    n_lat = 65536 if SUBJ.startswith("llama") else 40960   # SAE dictionary size (Llama SAE / Qwen SAE)
     for k in KS:
         r = s[f"rd|k{k}"]
         print(f"  attribution rank, rd k{k}: mean attr {r['mean_attr']:+.2e} (random sets {np.mean(r['rand_mean_attr']):+.2e}, "
-              f"max {max(r['rand_mean_attr']):+.2e}); median rank {r['median_rank']:.0f}/65536; in top-200 {r['in_top200']} "
+              f"max {max(r['rand_mean_attr']):+.2e}); median rank {r['median_rank']:.0f}/{n_lat}; in top-200 {r['in_top200']} "
               f"(random {r['rand_in_top200']})")
     print(f"  attr top-50 overlap with the ReasonScore set: {s['attr_top50_rd_overlap']}")
 

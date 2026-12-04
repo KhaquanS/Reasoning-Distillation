@@ -1,12 +1,12 @@
-"""Reflection follow-up 2: more traces and more benchmarks (README "Reflection follow-up 2", pre-registered 2026-11-20).
+"""Reflection vs success with more traces, and reflection on more benchmarks: RD (alpha 0.15) vs LKD.
 
 Labels reasoning steps (scripts/eval_bond_annotate.py: Chen et al. 2026 prompt, Qwen3.5-4B annotator, argmax over the four
 labels) in existing LKD and RD_mod eval outputs, then tests whether reflection goes with correct answers more in RD.
 
 label    one output file per (benchmark, model) in eval_outputs/rd_newsae/reflection_more/; resumable. MATH-500 traces already labelled in
          eval_outputs/rd_newsae/eval_mod/bonds/steps.json are reused, not relabelled.
-analyze  primary: MATH-500 within-question coupling (mean reflection of correct minus wrong traces, per question with
-         both), RD - LKD, bootstrap over questions. Secondary: per-benchmark coupling, both-correct style shares, pooled.
+analyze  MATH-500 within-question coupling (mean reflection of correct minus wrong traces, per question with both),
+         RD - LKD, bootstrap over questions; per-benchmark coupling, both-correct style shares, pooled.
 
 Run:
   python scripts/eval_reflection_benchmarks.py label
@@ -165,8 +165,7 @@ def analyze():
         idx = [rng.integers(0, len(qs), len(qs)) for _ in range(B)]
         n_tr = {m: len(F[m]) for m in MODELS}
         n_wr = {m: sum(not f["correct"] for f in F[m].values()) for m in MODELS}
-        L.append(f"\n## {bench}  traces LKD {n_tr['LKD']} (wrong {n_wr['LKD']}) | RD {n_tr['RD_mod']} (wrong {n_wr['RD_mod']})"
-                 + ("  [PRIMARY]" if bench == "math500_p8" else ""))
+        L.append(f"\n## {bench}  traces LKD {n_tr['LKD']} (wrong {n_wr['LKD']}) | RD {n_tr['RD_mod']} (wrong {n_wr['RD_mod']})")
         W = np.stack([np.bincount(ix, minlength=len(qs)) for ix in idx]).astype(float)
         ones = np.ones(len(qs))
         for feat in ("R", "E", "osc"):

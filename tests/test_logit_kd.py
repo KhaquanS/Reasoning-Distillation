@@ -87,33 +87,29 @@ class LogitKDTests(unittest.TestCase):
             trainer._compute_loss(unpadded), trainer._compute_loss(padded)
         )
 
-    def test_configs_match_both_reasondistill_stages(self):
-        for suffix, reference in (
-            ("", "qwen_reasondistill_final"),
-            ("_continue", "qwen_reasondistill_final_continue"),
-        ):
-            with self.subTest(stage=suffix or "initial"):
-                kd = train._load_yaml_config(ROOT / f"configs/train/qwen_logit_kd{suffix}.yaml")
-                reason = train._load_yaml_config(ROOT / f"configs/train/{reference}.yaml")
-                keys = (
-                    train.CONFIG_SECTIONS["training"]
-                    + train.CONFIG_SECTIONS["data"]
-                    + ["teacher", "student", "teacher_quantize_8bit", "seed",
-                       "temperature", "alpha_kd", "beta_ce",
-                       "loss_log_entries_per_epoch"]
-                )
-                for key in keys:
-                    self.assertEqual(getattr(kd, key), getattr(reason, key), key)
-                self.assertEqual(kd.method, "logit_kd")
-                self.assertEqual(kd.alpha_align, 0.0)
-                self.assertIsNone(kd.sae_checkpoint)
-                self.assertIsNone(kd.reason_score_path)
-                self.assertNotEqual(kd.checkpoint_dir, reason.checkpoint_dir)
-                self.assertNotEqual(kd.log_dir, reason.log_dir)
-                if suffix:
-                    self.assertEqual(kd.student_checkpoint, "./checkpoints/qwen_logit_kd/epoch_1")
-                else:
-                    self.assertIsNone(kd.student_checkpoint)
+    def test_lkd_continue_matches_rd_phase_two(self):
+        kd = train._load_yaml_config(ROOT / "configs/train/qwen_logit_kd_continue.yaml")
+        rd = train._load_yaml_config(ROOT / "configs/train/rd_newsae_moderate.yaml")
+        keys = (
+            train.CONFIG_SECTIONS["training"]
+            + train.CONFIG_SECTIONS["data"]
+            + ["teacher", "student", "teacher_quantize_8bit", "seed",
+               "temperature", "alpha_kd", "beta_ce",
+               "loss_log_entries_per_epoch"]
+        )
+        for key in keys:
+            self.assertEqual(getattr(kd, key), getattr(rd, key), key)
+        self.assertEqual(kd.method, "logit_kd")
+        self.assertEqual(kd.alpha_align, 0.0)
+        self.assertIsNone(kd.sae_checkpoint)
+        self.assertIsNone(kd.reason_score_path)
+        self.assertEqual(kd.student_checkpoint, "./checkpoints/qwen_logit_kd/epoch_1")
+
+    def test_lkd_phase_one_is_plain_logit_kd(self):
+        kd = train._load_yaml_config(ROOT / "configs/train/qwen_logit_kd.yaml")
+        self.assertEqual(kd.method, "logit_kd")
+        self.assertEqual(kd.alpha_align, 0.0)
+        self.assertIsNone(kd.student_checkpoint)
 
     def test_two_stage_training_saves_and_loads_kd_checkpoint(self):
         class Tokenizer:

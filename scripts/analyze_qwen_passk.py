@@ -1,10 +1,9 @@
-"""Qwen pass@8 (MATH-500, AIME-25): new RD vs LKD and old RD, paired per question.
+"""Qwen pass@8 (MATH-500, AIME-25): RD vs LKD, paired per question.
 
 Per model: pass@1/2/4/8 (strict = harness; lenient also credits the last
 \\boxed{} of a trace that stopped inside thinking), reliability (#correct of 8),
 answer spread (distinct finished answers per question, clustered with
-math_equivalent; plus the committed-count control that killed the earlier
-"wider distribution" claim), generated tokens (finished samples only, since
+math_equivalent; plus a committed-count control), generated tokens (finished samples only, since
 truncated ones sit at the cap), and how samples ended.
 
 Contrasts against the first model listed: per-question differences

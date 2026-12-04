@@ -30,7 +30,7 @@ def boot(xs, b=10000, seed=0):
 
 def main(path):
     results = json.load(open(path))["results"]
-    models = list(results[0]["stats"])
+    models = [m for m in results[0]["stats"] if m != "rd_oct"]  # rd_oct: a run not reported
     for domain in ("math", "natural_reasoning"):
         recs = [r for r in results if r["domain"] == domain]
         print(f"\n######## {domain}: {len(recs)} traces, "
@@ -50,7 +50,7 @@ def main(path):
                     cells.append(f"{m}={num / den:.3e} (med {vals[len(vals) // 2]:.3e})")
                 print(f"  {stat:8s} " + "  ".join(cells))
             # Paired contrasts, per-trace means.
-            # RD students = every model other than teacher / lkd / base (rd, or rd_oct and rd_mod).
+            # RD students = every model other than teacher / lkd / base.
             rds = [m for m in models if m not in ("teacher", "lkd", "base")]
             contrasts = ([(m, "lkd") for m in rds] + [(a, b) for i, a in enumerate(rds) for b in rds[:i]]
                          + [(m, "teacher") for m in ["lkd"] + rds if m in models])

@@ -1,4 +1,4 @@
-"""Basic Qwen evals (1 sample per question): new RD vs LKD, old RD and base, paired.
+"""Basic Qwen evals (1 sample per question): RD vs LKD (and base), paired.
 
 Per model: accuracy under the harness's strict rule (answer must follow
 </think>) and the lenient rule (also credit the last \\boxed{} of a trace that

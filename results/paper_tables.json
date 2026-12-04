@@ -1,85 +1,67 @@
 {
  "sae": {
-  "title": "Old vs new SAE checks",
-  "description": "Health and target checks for the original and the retrained Qwen SAE, with the Llama SAE for reference.",
-  "source": "docs/rd_newsae.md (Pilots, Full run result, Gate, Teacher checks); eval_outputs/rd_newsae/sae/{eval,gate}.txt; eval_outputs/rd_newsae/teacher_mi/analysis.txt",
+  "title": "SAE checks",
+  "description": "Health and target checks for the Qwen SAE, with the Llama SAE for reference.",
+  "source": "docs/RUN_LOG.md sections 4 and 10; eval_outputs/rd_newsae/sae/{eval,gate}.txt; eval_outputs/rd_newsae/teacher_mi/analysis.txt",
   "rows": [
    {
     "id": "fve",
     "measure": "Share of the teacher's activation explained (FVE)",
-    "old": "-0.61",
-    "new": "+0.54",
+    "qwen": "+0.54",
     "llama": "—"
    },
    {
     "id": "l0",
     "measure": "Features active per token (L0)",
-    "old": "0.0",
-    "new": "77",
+    "qwen": "77",
     "llama": "—"
    },
    {
     "id": "dead",
     "measure": "Latents that never fire on held-out text",
-    "old": "95%",
-    "new": "84%",
+    "qwen": "84%",
     "llama": "11%"
    },
    {
     "id": "reason",
     "measure": "Reasoning latents found by ReasonScore",
-    "old": "0",
-    "new": "43",
+    "qwen": "43",
     "llama": "—"
    },
    {
     "id": "density",
     "measure": "How often a target feature is on (RD's exact target path)",
-    "old": "9.3e-8",
-    "new": "1.5e-2",
+    "qwen": "1.5e-2",
     "llama": "3.7e-3"
    },
    {
     "id": "live",
     "measure": "Target features alive (on for 20+ tokens)",
-    "old": "0 / 512",
-    "new": "512 / 512",
+    "qwen": "512 / 512",
     "llama": "191 / 196"
    },
    {
     "id": "enrich",
     "measure": "Target mass on reasoning words vs their base rate",
-    "old": "none",
-    "new": "7x",
+    "qwen": "7x",
     "llama": "—"
    },
    {
     "id": "causal",
     "measure": "Teacher: ablating the RD set vs a random set (change in log p of a reasoning word)",
-    "old": "+0.0006",
-    "new": "-0.081",
+    "qwen": "-0.081",
     "llama": "-0.086"
    }
   ]
  },
  "pilots": {
   "title": "SAE pilot runs",
-  "description": "Short 10M-token SAE trainings that isolated the two causes of the dead SAE.",
-  "source": "docs/rd_newsae.md (Pilots, 10M tokens each); eval_outputs/rd_newsae/sae/eval.txt",
+  "description": "Short 10M-token SAE trainings that set the input normalisation and the L1 coefficient, and the full run.",
+  "source": "docs/RUN_LOG.md section 4; eval_outputs/rd_newsae/sae/eval.txt",
   "rows": [
    {
-    "id": "old",
-    "run": "Old SAE (as used by RD)",
-    "input": "raw",
-    "l1": "5.0",
-    "fve": -0.61,
-    "l0": 0.0,
-    "dead": 0.95,
-    "reasoning": 0
-   },
-   {
     "id": "norm_l1_5",
-    "run": "Normalised input, same L1",
+    "run": "Normalised, L1 5.0",
     "input": "norm 64",
     "l1": "5.0",
     "fve": -0.66,
@@ -89,7 +71,7 @@
    },
    {
     "id": "raw_small",
-    "run": "Raw input, small L1",
+    "run": "Raw, L1 0.0015",
     "input": "raw",
     "l1": "0.0015",
     "fve": -0.63,
@@ -1118,40 +1100,9 @@
    }
   ]
  },
- "october": {
-  "title": "Earlier October RD run",
-  "description": "Text-only comparison figures for the earlier RD run that trained against the dead SAE.",
-  "source": "eval_outputs/rd_newsae/eval/analysis_low.txt and eval_mod/basic_math/analysis.txt (RD_oct rows); eval_outputs/rd_newsae/eval_mod/bonds/reflection_coupling.txt",
-  "rows": [
-   {
-    "id": "strict32k",
-    "measure": "MATH-500 32k accuracy",
-    "october": 0.668,
-    "new": 0.746
-   },
-   {
-    "id": "committed_wrong",
-    "measure": "MATH-500 32k committed-wrong share",
-    "october": 0.208,
-    "new": 0.148
-   },
-   {
-    "id": "stopped",
-    "measure": "MATH-500 32k stopped inside thinking",
-    "october": 0.086,
-    "new": 0.05
-   },
-   {
-    "id": "reflect_bc",
-    "measure": "Extra self-reflection vs LKD on both-correct traces (points)",
-    "october": 1.91,
-    "new": 2.03
-   }
-  ]
- },
  "closeness": {
   "title": "Closeness to the teacher",
-  "description": "Teacher-forced comparison on 1,000 teacher traces, and answer-token entropy.",
+  "description": "Teacher-forced on 1,000 held-out AM-DeepSeek traces (teacher in 8-bit), and answer-token entropy on each model's own pass@8 traces.",
   "source": "eval_outputs/rd_newsae/eval_mod/teacher_forced/summary.txt and answer_entropy/analysis.txt",
   "rows": [
    {
@@ -1186,7 +1137,7 @@
    },
    {
     "id": "nll",
-    "measure": "Loss on the teacher's own text (nats)",
+    "measure": "Loss on the trace text (nats)",
     "lkd": 0.5372,
     "rd": 0.5379,
     "teacher": 0.545,
@@ -1218,7 +1169,7 @@
  },
  "causal": {
   "title": "Feature-removal test",
-  "description": "Pre-registered mean-ablation of the teacher-feature subspace at layer 13: drop in P(reasoning word).",
+  "description": "Mean-ablation of the teacher-feature subspace at layer 13: drop in P(reasoning word).",
   "source": "eval_outputs/rd_newsae/student_causal/analysis.txt (teacher-forced, 199 held-out texts, 4,323 reasoning-word positions)",
   "rows": [
    {
@@ -1376,7 +1327,7 @@
  "llama": {
   "title": "Llama arm summary",
   "description": "Same comparisons on Llama-3.2-1B students of R1-Distill-Llama-8B.",
-  "source": "docs/RUN_LOG.md sections 8k, 8u, 8aa, 8ab (Llama-3.2-1B students of R1-Distill-Llama-8B)",
+  "source": "docs/RUN_LOG.md section 12; eval_outputs/{llama_passk,llama_teacher_forced,llama_bonds}/summary.txt; eval_outputs/mi_students/llama/analysis.txt",
   "rows": [
    {
     "id": "probe",

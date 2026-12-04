@@ -1,5 +1,5 @@
-# New-SAE RD moderate (final_step_94). Copied from configs/eval/qwen_hard_B.yaml: only the model list
-# (October RD -> RD moderate, local checkpoint) and output_dir changed; LKD / October RD outputs reused.
+# RD alpha 0.15 (checkpoints/rd_newsae_moderate/final_step_94), AIME-24 / HMMT-25 / BRUMO-25 / CMIMC-25. Same settings as configs/eval/qwen_hard_B.yaml
+# (the LKD-continue run, whose outputs are reused for pairing); only the model list and output_dir differ.
 models:
 - name: qwen-rd-newsae-moderate-final-think
   checkpoint: ./checkpoints/rd_newsae_moderate/final_step_94

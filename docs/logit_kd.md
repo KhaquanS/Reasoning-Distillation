@@ -5,12 +5,11 @@ dataset formatting, CSV logging, and checkpoint format. The teacher is
 `Qwen/Qwen3.5-4B` (frozen, 8-bit); the student is `Qwen/Qwen3.5-2B` (full fine-tuning).
 No SAE, reasoning scores, or alignment head are needed.
 
-Both stages match the corresponding final ReasonDistill configs. The alignment
-term is removed; the KD and CE weights are preserved without renormalizing them.
+The continuation (LKD-continue) matches RD's training (`configs/train/rd_newsae_*.yaml`) in every setting apart
+from the alignment term and its pre-trained head; the KD and CE weights are kept without renormalizing them.
 
-| Setting | Initial stage | Continuation |
+| Setting | Stage 1 | Continuation |
 | --- | --- | --- |
-| Reference | `qwen_reasondistill_final.yaml` | `qwen_reasondistill_final_continue.yaml` |
 | AM-DeepSeek `am_0.9M` examples | First 40,000 | Next 12,032 (skip 40,000) |
 | Student initialization | Base Qwen student | Initial KD stage's `epoch_1` |
 | Epochs / max length | 1 / 2,048 | 1 / 2,048 |
@@ -24,17 +23,16 @@ term is removed; the KD and CE weights are preserved without renormalizing them.
 The objective is `alpha_kd * T² * KL(teacher/T || student/T) + beta_ce * CE`.
 KL is averaged over attention-mask-valid positions. CE uses the repo's shared
 next-token loss and ignores the tokenizer's padding ID. Both losses use the same
-concatenated instruction/response sequences as ReasonDistill. The continuation
-loads student weights and starts a new optimizer and schedule, matching the
-existing ReasonDistill continuation behavior; it is not an exact interrupted-run
-resume.
+concatenated instruction/response sequences as RD. The continuation loads student
+weights and starts a new optimizer and schedule, as RD's training does; it is not an
+interrupted-run resume.
 
-## Run on Vast.ai
+## Run
 
-In a CUDA instance with this repository available, start from the repository root:
+From the repository root, with a CUDA GPU:
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3 -m pip install -r requirements-lock.txt
 python3 -c 'import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))'
 bash scripts/train_logit_kd.sh
 ```
@@ -88,5 +86,5 @@ python3 -m unittest discover -s tests -p 'test_logit_kd.py' -v
 
 Tests use tiny randomly initialized models on CPU, require the training Python
 dependencies, and download no model weights or datasets. They check the loss,
-padding, gradient flow, config parity, two-stage training and checkpoint output,
+padding, gradient flow, parity of LKD-continue with RD's training config, two-stage training and checkpoint output,
 and failure on a missing continuation checkpoint.

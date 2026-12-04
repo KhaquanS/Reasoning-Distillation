@@ -1,4 +1,4 @@
-# Logit KD baseline matching configs/train/qwen_reasondistill_final.yaml.
+# Logit KD, stage 1: rows 0-40,000 from the base Qwen3.5-2B.
 # Run both stages: bash scripts/train_logit_kd.sh
 # Run this stage: python scripts/train.py --config configs/train/qwen_logit_kd.yaml
 

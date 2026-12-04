@@ -147,14 +147,13 @@ class PassKTests(unittest.TestCase):
                 estimate_pass_at_k(*args)
 
     def test_requested_configs(self):
-        # Budgets as run: basic math 4096 with AIME-25 at 32768 (RUN_LOG 3); pass@k sweep 8192 throughout (RUN_LOG 7).
+        # Budgets as run: basic math 4096 with AIME-25 at 32768; pass@k 8192 throughout.
         for filename, cap, aime_cap in (('qwen_math_basic.yaml', 4096, 32768), ('qwen_passk.yaml', 8192, 8192)):
             cfg = load_config(ROOT / 'configs' / 'eval' / filename)
-            self.assertEqual(len(cfg.models), 3)
+            self.assertEqual(len(cfg.models), 2)
             self.assertTrue(all(m.enable_thinking for m in cfg.models))
             self.assertEqual(cfg.models[0].checkpoint, 'Qwen/Qwen3.5-2B')
             self.assertEqual(cfg.models[1].subfolder, 'qwen-logitKD-final/qwen_logit_kd_continue/epoch_1')
-            self.assertEqual(cfg.models[2].subfolder, 'qwen_reasondistill_final_continue/epoch_1')
             self.assertEqual(cfg.max_new_tokens, cap)
             self.assertEqual(cfg.benchmark_options['aime25']['max_new_tokens'], aime_cap)
         self.assertEqual(cfg.pass_at_k, [2, 4, 8])

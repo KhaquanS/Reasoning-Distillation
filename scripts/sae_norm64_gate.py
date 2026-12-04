@@ -1,12 +1,11 @@
-"""Go/no-go before any RD retraining: are the new SAE's top-512 ReasonScore features live on RD's own
-training text, read exactly as the RD trainer reads them?
+"""Are the SAE's top-512 ReasonScore features live on RD's own training text, read exactly as the RD trainer reads them?
 
 Path = losses/alignment_loss.py ReasoningAlignmentLoss.encode_teacher_features: teacher (8-bit, as in
 training) hidden_states[17] (teacher_align_layer 17 = output of layer 16, the SAE's site), rescale to norm
 64, sae.encode, x decoder-column norm, top-512 of reasonscore.pt. Text: 40 rows spread over RD's training
 range (0-52,031), "user\\nassistant", 2048 tokens.
 Reports target density, features nonzero on >= 20 tokens, share of target mass on reasoning-vocabulary
-tokens, for the new SAE and the old HF SAE. Reference: Llama SAE 3.7e-3 density, 191/196 live.
+tokens. Reference: Llama SAE 3.7e-3 density, 191/196 live.
 
 Run: python scripts/sae_norm64_gate.py
 """
@@ -24,12 +23,7 @@ from models.student_loader import load_teacher  # noqa: E402
 from reason_score import REASONING_VOCABULARY  # noqa: E402
 from train_sae_norm64 import ArrowAMDeepSeek  # noqa: E402
 
-# Hugging Face hub cache (HF_HUB_CACHE / HF_HOME aware; default ~/.cache/huggingface/hub)
-from huggingface_hub.constants import HF_HUB_CACHE  # noqa: E402
-OLD = Path(HF_HUB_CACHE, "models--Khaquan--qwen-khaquanS-distillations/snapshots/"
-           "1a0cc88b882e2001410b28cafefd54816e6ed66e/qwen-3.5-4B-L16_16x-SAE")
-SAES = {"new (qwen_sae_l16_norm64)": (ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/final/sae.pt", ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/reasonscore/reasonscore.pt"),
-        "old HF SAE": (OLD / "sae.pt", OLD / "reasonscore.pt")}
+SAES = {"new (qwen_sae_l16_norm64)": (ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/final/sae.pt", ROOT / "checkpoints/qwen_sae_norm64/full_l1_003/reasonscore/reasonscore.pt")}
 
 
 @torch.no_grad()

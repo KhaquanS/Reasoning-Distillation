@@ -1,11 +1,11 @@
-"""Does the pre-trained RD head carry signal, or did it settle on "everything off" (October's failure)?
+"""Does the pre-trained RD head carry signal, or did it settle on "everything off"?
 
 Held-out rows 39,000-39,999 (every 25th), the same as train_rd_newsae_head.py. For the fitted head
 (checkpoints/rd_newsae_student_init/aligner.pt), a fresh head, and the best constant head (bias = per-feature
 logit of the train mean, so it ignores the input), reports: total RD loss and its parts (value MSE,
 presence BCE, rank), R^2 of softplus(head) vs target per feature (mean over live features), and AUC of the
 head's logit for "feature on" (pooled). Reference: ridge R^2 of these features from the LKD student is
-about 0.42 (check 1).
+about 0.42 (scripts/mi_qwen_student_probe.py).
 
 Run: python scripts/analyze_rd_newsae_head.py   (needs the a25867d checkout, see train_rd_newsae_head.py)
 """

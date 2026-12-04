@@ -1,4 +1,4 @@
-"""Accuracy difference by Omni-MATH difficulty level, and its linear trend (RUN_LOG 8q; new-SAE suite).
+"""Accuracy difference by Omni-MATH difficulty level, and its linear trend.
 
 Paired per question, 1 sample each, strict correctness. Bootstrap over questions (5,000) for the slope
 of the per-difficulty mean difference. Appended to eval_outputs/rd_newsae/eval_mod/hard_math/C/analysis.txt.

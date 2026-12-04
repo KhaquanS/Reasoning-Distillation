@@ -1,22 +1,12 @@
-# ProcessBench (RUN_LOG 8s): find the earliest erroneous step in a worked solution.
-# Tests whether ReasonDistill's extra self-reflection is a usable skill. LKD vs October
-# RD, 1,600 items (all 400 GSM8K + 400 each MATH / OlympiadBench / Omni-MATH, seed 0),
-# official critique prompt, 1 sample, thinking on, sampling as in every Qwen run.
+# ProcessBench: find the earliest erroneous step in a worked solution. LKD-continue, 1,600 items (all 400 GSM8K +
+# 400 each MATH / OlympiadBench / Omni-MATH, seed 0), official critique prompt, 1 sample, thinking on, sampling as
+# in every Qwen run.
 #
 # Run: venv_fla/bin/python -m custom_eval.run_eval --config configs/eval/qwen_processbench.yaml
 models:
   - name: qwen-logit-kd-continue-epoch_1-think
     checkpoint: Khaquan/qwen-khaquanS-distillations
     subfolder: qwen-logitKD-final/qwen_logit_kd_continue/epoch_1
-    trust_remote_code: true
-    dtype: bfloat16
-    device_map: auto
-    enable_thinking: true
-    model_type: qwen
-    strip_language_model_prefix: true
-  - name: qwen-reasondistill-october-continue-epoch_1-think
-    checkpoint: Khaquan/qwen-khaquanS-distillations
-    subfolder: qwen-reasondistill-october/qwen_reasondistill_final_continue/epoch_1
     trust_remote_code: true
     dtype: bfloat16
     device_map: auto

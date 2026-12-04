@@ -37,12 +37,8 @@ REPO = "Khaquan/qwen-khaquanS-distillations"
 MODELS = {
     "LKD": ("qwen-logitKD-final/qwen_logit_kd_continue/epoch_1",
             "eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-logit-kd-continue-epoch_1-think__math500.json"),
-    "RD_new": ("qwen-reasondistill-october/qwen_reasondistill_final_continue/epoch_1",
-               "eval_outputs/sweep_pass_k_rd_october/qwen-reasondistill-october-continue-epoch_1-think__math500.json"),
 }
-# Reported set: LKD, October RD ("RD_new") and new-SAE RD moderate (docs/rd_newsae.md; local checkpoint, its
-# own pass@8 outputs). Also read by eval_bond_annotate.py, which imports MODELS from here. (Formerly selected
-# with RD_MOD_SET=1; the default set with the first RD run is archived.)
+# RD (alpha 0.15; local checkpoint, its own pass@8 outputs). Also read by eval_bond_annotate.py, which imports MODELS.
 MODELS["RD_mod"] = (str(ROOT / "checkpoints/rd_newsae_moderate/final_step_94"),
                     "eval_outputs/rd_newsae/eval_mod/passk/qwen-rd-newsae-moderate-final-think__math500.json")
 

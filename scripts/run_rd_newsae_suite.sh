@@ -1,6 +1,6 @@
 #!/bin/bash
-# Full October-RD eval suite for new-SAE RD moderate (final_step_94), same settings as each original run.
-# LKD / October RD outputs are reused for pairing. One log per stage in eval_outputs/rd_newsae/eval_mod/logs;
+# Full eval suite for RD moderate (final_step_94), same settings as each LKD-continue run.
+# LKD outputs are reused for pairing. One log per stage in eval_outputs/rd_newsae/eval_mod/logs;
 # STATUS holds the current stage. Characteristics (bonds, answer entropy) hook in after pass@8.
 cd "$(dirname "$0")/.."
 PY=${PY:-python}          # main environment (requirements.txt); set PY=/path/to/venv/bin/python
@@ -14,7 +14,7 @@ step() {  # step <name> <command...>
   "$@" > $L/$n.log 2>&1; local c=$?
   echo "exit $c" >> $L/$n.log; echo "end $n exit $c $(date +%FT%T)" >> $L/queue.log
 }
-step teacher_forced $PY scripts/eval_teacher_forced_kl.py --no_base --students lkd rd_oct rd_mod --out $E/teacher_forced/results.json
+step teacher_forced $PY scripts/eval_teacher_forced_kl.py --no_base --students lkd rd_mod --out $E/teacher_forced/results.json
 step basic_math   $PY -m custom_eval.run_eval --config $C/rd_mod_math_basic.yaml
 step sept_think   $PY -m custom_eval.run_eval --config $C/rd_mod_september_think.yaml
 step sept_nothink $PY -m custom_eval.run_eval --config $C/rd_mod_september_no_think.yaml

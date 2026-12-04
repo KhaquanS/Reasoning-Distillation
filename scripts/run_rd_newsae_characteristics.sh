@@ -1,6 +1,6 @@
 #!/bin/bash
 # Characteristics for RD moderate (after its pass@8): step labels + embeddings, then answer-token entropy,
-# for LKD / October RD / RD moderate together (same scripts and settings as 8n and the v2 entropy rerun).
+# for LKD and RD moderate together.
 cd "$(dirname "$0")/.."
 PY=${PY:-python}          # main environment (requirements.txt); set PY=/path/to/venv/bin/python
 E=eval_outputs/rd_newsae/eval_mod

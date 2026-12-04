@@ -6,7 +6,7 @@ features (h * 64/|h|, ReLU encode, x decoder-column norm; losses/alignment_loss.
 here: after training, can those teacher features be read out of RD's student better than out of
 LKD's (same data, same KD, no alignment term) or base Llama-3.2-1B's?
 
-Text   held-out AM-DeepSeek math rows (am_0.5M minus any question in am_0.9M, as RUN_LOG 8u),
+Text   held-out AM-DeepSeek math rows (am_0.5M minus any question in am_0.9M, as for the Llama teacher-forced KL),
        formatted as in training ("question\\n<think>..."), first 512 tokens (the trained context),
        student tokenizer, BOS position dropped. Even rows = train (80% fit / 20% lambda
        selection), odd rows = test. Texts are saved for later phases.

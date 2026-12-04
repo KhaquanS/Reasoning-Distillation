@@ -1,4 +1,4 @@
-"""Family D (RUN_LOG 8n): answer-token entropy, RD vs LKD, self- and cross-scored.
+"""Answer-token entropy, RD vs LKD, self- and cross-scored.
 
 From eval_outputs/rd_newsae/eval_mod/answer_entropy/rows.json (scripts/eval_answer_entropy.py):
   self-scored   each model reads its own traces (what the model "felt" when it
@@ -21,7 +21,7 @@ import sys
 from collections import defaultdict
 
 PATH = (sys.argv[1] if len(sys.argv) > 1 else "eval_outputs/rd_newsae/eval_mod/answer_entropy") + "/rows.json"
-rows = json.load(open(PATH))
+rows = [r for r in json.load(open(PATH)) if "RD_new" not in (r["scorer"], r["author"])]  # RD_new: a run not reported
 
 
 def boot(d, b=10000, seed=0):
@@ -52,7 +52,7 @@ for (sc, au), rs in sorted(by.items()):
           f"  ans_ent {st.mean(r['ans_ent'] for r in rs):.4f}  trace_ent {st.mean(r['trace_ent'] for r in rs):.4f}")
 
 tests = []
-for rd in sorted({r["scorer"] for r in rows} - {"LKD"}):  # rows: RD_new (October RD), RD_mod
+for rd in sorted({r["scorer"] for r in rows} - {"LKD"}):
     print(f"\n== {rd} vs LKD")
     for metric in ("first_ent", "ans_ent", "trace_ent"):
         for subset in ("all", "correct", "wrong"):

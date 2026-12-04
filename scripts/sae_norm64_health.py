@@ -1,7 +1,7 @@
-"""Health check for SAE checkpoints of the new-SAE experiment (and the old HF SAE as a baseline).
+"""Health check for SAE checkpoints (pilots and the full run).
 
 Held-out text: 40 AM-DeepSeek math rows from 531,000+ (outside SAE and RD training ranges), 2048 tokens,
-Qwen3.5-4B bf16, hidden_states[17] (= output of layer 16, the SAE's site and October RD's teacher site).
+Qwen3.5-4B bf16, hidden_states[17] (= output of layer 16, the SAE's site).
 Per SAE: fraction of variance explained (FVE), mean L0, dead-latent fraction (never nonzero),
 and "reasoning latents": >= 20 nonzero tokens and > 50% of activation mass on reasoning-vocabulary
 tokens (scripts/reason_score.py vocabulary). Llama's working SAE: FVE +0.52, L0 127.

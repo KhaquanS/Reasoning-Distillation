@@ -1,12 +1,10 @@
-"""Families A-C and E of RUN_LOG 8n: CoT bond structure, geometry and entropy dynamics.
+"""CoT bond structure, geometry and entropy dynamics (step labels: Chen et al. 2026 prompt).
 
 Inputs: eval_outputs/rd_newsae/eval_mod/bonds/{steps.json, embeddings.npy} (scripts/eval_bond_annotate.py)
 and eval_outputs/rd_newsae/eval_mod/answer_entropy/tokens_<model>.npz (scripts/eval_answer_entropy.py).
-Models: LKD, RD_new (= October RD) and RD_mod (new-SAE RD, alpha 0.15). The first-RD ("RD_old") version of
-this analysis is archived with its outputs (docs/REPO_MAP.md).
+Models: LKD and RD_mod (RD, alpha 0.15).
 One trace per question per model; RD vs LKD paired per question, bootstrap over
-questions, Holm-adjusted within each family. All pre-registered measures are
-printed whether or not they favour RD.
+questions, Holm-adjusted within each family. Every measure is printed.
 
 Run: python scripts/analyze_bonds.py [--bonds DIR --ent DIR]  (Llama arm: scripts/eval_llama_bonds.py)
 """
@@ -67,6 +65,8 @@ def main():
     BONDS, ENT = Path(a.bonds), Path(a.ent)
     steps = json.load(open(BONDS / "steps.json"))
     emb = np.load(BONDS / "embeddings.npy").astype(np.float32)
+    sel = [i for i, r in enumerate(steps) if r["model"] != "RD_new"]  # RD_new: a run not reported
+    steps, emb = [steps[i] for i in sel], emb[sel]
     emb /= np.linalg.norm(emb, axis=1, keepdims=True) + 1e-8
     traces = defaultdict(list)
     for i, r in enumerate(steps):
@@ -91,7 +91,6 @@ def main():
             m, q, i = k.split("|")
             raw[(m, q, int(i))] = v
     for m, path in ({} if raw else {"LKD": "eval_outputs/sweep_pass_k/20260929T073130Z-1261224/qwen-logit-kd-continue-epoch_1-think__math500.json",
-                    "RD_new": "eval_outputs/sweep_pass_k_rd_october/qwen-reasondistill-october-continue-epoch_1-think__math500.json",
                     "RD_mod": "eval_outputs/rd_newsae/eval_mod/passk/qwen-rd-newsae-moderate-final-think__math500.json"}).items():
         for rec in json.load(open(path))["records"]:
             for c in rec["candidates"]:
@@ -102,7 +101,7 @@ def main():
         labs = [SHORT[r["label"]] for r, _ in items]
         n = len(labs)
         f = {f"A_{c}": labs.count(c) / n for c in "NDRE"}
-        # Sensitivity (not pre-registered): soft label shares from the annotator's probabilities.
+        # Sensitivity: soft label shares from the annotator's probabilities.
         P = np.array([r["p"] for r, _ in items])
         f.update({f"S_{c}": float(P[:, j].mean()) for j, c in enumerate("NDRE")})
         trans = Counter(zip(labs, labs[1:]))

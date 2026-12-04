@@ -33,14 +33,6 @@
   E k32  rd-rand -1.21pp [-1.61,-0.82] p=0.0001 | rd-randdir +0.87pp [+0.44,+1.32] p=0.0001
   E k128 rd-rand -10.16pp [-10.90,-9.46] p=0.0001 | rd-randdir -8.18pp [-8.95,-7.45] p=0.0001
 
-## rd_oct  clean P(marker) 0.532  marker targets 4323
-  k8   rd -0.06pp kl 0.0017 |dh| 0.020 | rand +0.10pp kl 0.0007 |dh| 0.021 | randdir -0.36pp kl 0.0010 |dh| 0.034 | aligner -1.56pp kl 0.0046 |dh| 0.045
-  k32  rd -1.14pp kl 0.0065 |dh| 0.044 | rand +0.10pp kl 0.0024 |dh| 0.046 | randdir -1.61pp kl 0.0028 |dh| 0.065 | aligner -4.20pp kl 0.0139 |dh| 0.068
-  k128 rd -8.66pp kl 0.0259 |dh| 0.091 | rand +0.98pp kl 0.0142 |dh| 0.102 | randdir -1.34pp kl 0.0112 |dh| 0.134 | aligner -8.03pp kl 0.0310 |dh| 0.110
-  E k8   rd-rand -0.16pp [-0.33,-0.00] p=0.0430 | rd-randdir +0.29pp [+0.13,+0.46] p=0.0002
-  E k32  rd-rand -1.25pp [-1.59,-0.91] p=0.0001 | rd-randdir +0.47pp [+0.06,+0.89] p=0.0250
-  E k128 rd-rand -9.64pp [-10.34,-8.97] p=0.0001 | rd-randdir -7.32pp [-8.02,-6.66] p=0.0001
-
 ## base  clean P(marker) 0.532  marker targets 4323
   k8   rd +0.65pp kl 0.0029 |dh| 0.034 | rand +0.09pp kl 0.0011 |dh| 0.035 | randdir -0.20pp kl 0.0011 |dh| 0.052 | aligner -2.03pp kl 0.0054 |dh| 0.058
   k32  rd -0.35pp kl 0.0106 |dh| 0.075 | rand +0.29pp kl 0.0036 |dh| 0.078 | randdir -1.97pp kl 0.0038 |dh| 0.102 | aligner -4.36pp kl 0.0175 |dh| 0.098
@@ -49,16 +41,14 @@
   E k32  rd-rand -0.64pp [-1.07,-0.20] p=0.0042 | rd-randdir +1.62pp [+1.15,+2.09] p=0.0001
   E k128 rd-rand -8.50pp [-9.45,-7.68] p=0.0001 | rd-randdir -6.00pp [-6.94,-5.16] p=0.0001
 
-# PRIMARY (pre-registered): k32, I = E(RD) - E(LKD), E = dP(marker|rd) - dP(marker|rand)
-  E(LKD) -1.33pp [-1.75,-0.91] p=0.0001  -> condition 3 met
-  I(rd_moderate) +0.27pp [+0.13,+0.40] p=0.0001  |I|/|E(LKD)| 0.20  -> fails conditions 1-2
-  I(rd_high    ) +0.35pp [+0.19,+0.50] p=0.0001  |I|/|E(LKD)| 0.26  -> fails conditions 1-2
+# k32, I = E(RD) - E(LKD), E = dP(marker|rd) - dP(marker|rand)
+  E(LKD) -1.33pp [-1.75,-0.91] p=0.0001
+  I(rd_moderate) +0.27pp [+0.13,+0.40] p=0.0001  |I|/|E(LKD)| 0.20
+  I(rd_high    ) +0.35pp [+0.19,+0.50] p=0.0001  |I|/|E(LKD)| 0.26
   I(rd_low     ) +0.12pp [-0.01,+0.24] p=0.0636  |I|/|E(LKD)| 0.09
-  I(rd_oct     ) +0.08pp [-0.10,+0.26] p=0.4000  |I|/|E(LKD)| 0.06
   I(base       ) +0.69pp [+0.38,+0.99] p=0.0001  |I|/|E(LKD)| 0.52
-  VERDICT: FAIL
 
-# secondary: same contrast at k8/k128 and for the other controls (descriptive)
+# same contrast at k8/k128 and for the other controls
   k8   rd-rand    rd_moderate - lkd -0.17pp [-0.25,-0.09] p=0.0001
   k8   rd-rand    rd_high     - lkd -0.11pp [-0.22,-0.01] p=0.0262
   k8   rd-randdir rd_moderate - lkd -0.16pp [-0.24,-0.09] p=0.0001

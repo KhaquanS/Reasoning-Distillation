@@ -1,4 +1,4 @@
-"""Budget forcing (RUN_LOG 8i) for the Llama arm: what does each model believe after B tokens?
+"""Budget forcing for the Llama arm: what does each model believe after B tokens?
 
 Phase 1 samples up to B new tokens with the Llama arm's pipeline (scripts/eval_llama_passk.py:
 native prompt, slot-refilled sampling, LoopStopper, stop at </answer>, T=0.7, top_p 0.95).
@@ -35,12 +35,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "llama_eval"))
-from analyze_llama_processbench import answers, same  # noqa: E402
 from eval_budget_forcing import left_pad, prefilled_box  # noqa: E402
 from eval_llama_passk import MODELS, end_state, generate_pool  # noqa: E402
 
 from batched_evals.benchmarks import load_benchmark  # noqa: E402
-from batched_evals.generation import build_prompt  # noqa: E402
+from batched_evals.generation import build_prompt, extract_answer  # noqa: E402
+from batched_evals.scoring import numeric_or_exact_match  # noqa: E402
+from custom_eval.math_scoring import math_equivalent  # noqa: E402
+
+
+def same(a, b):
+    return bool(a and b) and (math_equivalent(a, b) or numeric_or_exact_match(a, b))
+
+
+def answers(text):
+    """Committed answer under the Llama arm's strict and lenient extraction."""
+    out = {}
+    for mode in ("strict", "lenient"):
+        e = extract_answer(text, mode)
+        out[mode] = e.answer if e.committed else ""
+    return out
 
 BOX = "The final answer is \\boxed{"
 SUFFIX = {"think": "\n</think>\n<answer>\n" + BOX, "closed": "\n<answer>\n" + BOX, "in_answer": "\n" + BOX}
