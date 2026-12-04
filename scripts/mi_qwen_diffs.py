@@ -1,6 +1,6 @@
 """Exp 4 (docs/mi_qwen_students.md): where did RD's extra training change the network, relative to LKD-continue?
 
-Both start from LKD epoch 1 (anc) and see the same 12,032 rows. Also the weight helpers (state, group) of mi_qwen_alpha0.
+Both start from LKD epoch 1 (anc) and see the same 12,032 rows.
 Phases
   weights  per layer: |dW| of LKD-continue and of each RD run vs anc, cosine between the two updates, |dW_rd - dW_lkd|
   analyze  writes analysis.txt

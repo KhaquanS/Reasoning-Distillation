@@ -121,9 +121,8 @@ MATH-500 @32k, low (eval_outputs/rd_newsae/eval/analysis_low.txt): strict 0.756,
 [-6.6, +1.6] p=0.27; low vs moderate/high n.s.; low - October RD +8.8 pp p=0.0001.
 Summary (strict): LKD 0.780 | low 0.756 | mod 0.746 | high 0.742 | Oct RD 0.668. Accuracy is flat (if anything falling)
 in alpha while R^2 rises 0.429 -> 0.464: the representation gain does not transfer. All three sit 2-4 pp under LKD,
-none significant; since alpha 0.05 already shows it, the gap may come from the run setup (Vast, pre-trained head,
-software versions) rather than the RD term. Only an alpha-0 run on the same setup can separate those.
-LKD-continue rerun, seed 43 (sampling-noise check; eval_outputs/rd_newsae/eval/analysis_lkd_seed43.txt): strict 0.770, lenient 0.790
+none significant.
+LKD-continue re-sampled, eval seed 43 (sampling-noise check; eval_outputs/rd_newsae/eval/analysis_lkd_seed43.txt): strict 0.770, lenient 0.790
 (seed 42: 0.780 / 0.808). LKD43 - LKD42 -1.0 pp [-5.2, +3.2], 113 discordant questions; every RD-vs-LKD pair has 108-125.
 LKD43 - RD low/mod/high +1.4 / +2.4 / +2.8 pp, all n.s.; LKD43 - October RD +10.2 pp p=0.0001 (replicates).
 Pooled, 3 RD arms vs 2 LKD seeds (per-question means): -2.7 pp [-5.4, +0.1] p=0.054. Reading: new-SAE RD vs LKD is within

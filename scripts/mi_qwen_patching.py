@@ -1,9 +1,8 @@
-"""Exp 3 (docs/mi_qwen_students.md): P_R by model, teacher-forced. Also the shared P_R helpers (_setup, run, per_q).
+"""Exp 3 (docs/mi_qwen_students.md): P_R by model, teacher-forced.
 
 Metric  P_R at step boundaries (mi_qwen_students_common): probability of starting a reflection step.
 Phases
-  gap    P_R of anc, lkd, rd_low, rd_mod, rd_high on the same held-out text (dose check: does P_R follow alpha?);
-         mi_qwen_alpha0.py pr appends rd_zero and rd_low_rr to the same file
+  gap    P_R of anc, lkd, rd_low, rd_mod, rd_high on the same held-out text (dose check: does P_R follow alpha?)
   analyze
 Run: python scripts/mi_qwen_patching.py gap|analyze
 """

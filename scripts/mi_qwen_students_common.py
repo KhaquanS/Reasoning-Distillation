@@ -29,10 +29,7 @@ OUT = ROOT / "eval_outputs/mi_qwen_students"
 STEPS = ROOT / "eval_outputs/rd_newsae/eval_mod/bonds/steps.json"
 MODELS = {"anc": str(ROOT / "checkpoints/rd_newsae_student_init"), "lkd": PROBE_STUDENTS["lkd"],
           "rd_mod": PROBE_STUDENTS["rd_moderate"], "rd_low": PROBE_STUDENTS["rd_low"],
-          "rd_high": PROBE_STUDENTS["rd_high"],
-          # 2026-11-24 Vast runs, same RD pipeline: alpha 0 (ablation) and alpha 0.05 rerun (replication), same machine
-          "rd_zero": str(ROOT / "checkpoints/rd_newsae_zero/final_step_94"),
-          "rd_low_rr": str(ROOT / "checkpoints/rd_newsae_lowrerun/final_step_94")}
+          "rd_high": PROBE_STUDENTS["rd_high"]}
 SOURCES = ("LKD", "RD_mod")            # whose traces
 N_LAYERS, D, MAXTOK = 24, 2048, 3072
 REFL = "self-reflection"
